@@ -1,4 +1,5 @@
-import { Activity, Database, FileCog, FileText, MessageSquare, Users, Wrench, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { Activity, ArrowRight, FileCog, Inbox, Users, Wrench, type LucideIcon } from "lucide-react";
 import { getAdminMetrics } from "@/lib/repositories";
 import { requireAdmin } from "@/lib/admin";
 
@@ -12,9 +13,31 @@ export default async function AdminPage() {
     ["Projects", metrics.projects, Wrench],
     ["Site Pages", metrics.sitePages, FileCog],
     ["Clients", metrics.clients, Users],
-    ["Testimonials", metrics.testimonials, MessageSquare],
-    ["Articles", metrics.posts, FileText],
-    ["Quote Requests", metrics.quoteRequests, Database],
+    ["Quote Requests", metrics.quoteRequests, Inbox],
+  ];
+
+  const controls = [
+    {
+      title: "Project portfolio",
+      href: "/admin/projects",
+      text: "Update project titles, images, status, values, location, scope and case-study content.",
+      impact: "Updates home featured work, project listing and project detail pages.",
+      icon: Wrench,
+    },
+    {
+      title: "Site content",
+      href: "/admin/site-content",
+      text: "Edit page hero copy, page descriptions, imagery and structured page sections.",
+      impact: "Updates public pages after save and revalidation.",
+      icon: FileCog,
+    },
+    {
+      title: "Client logos",
+      href: "/admin/clients",
+      text: "Manage trusted client records, logo URLs, industries and featured visibility.",
+      impact: "Updates the trust strips and client proof areas.",
+      icon: Users,
+    },
   ];
 
   return (
@@ -22,7 +45,9 @@ export default async function AdminPage() {
       <div className="admin-page-title flex items-center justify-between gap-4">
         <div>
           <h1>Operations dashboard</h1>
-          <p className="mt-3">Manage projects, testimonials, articles, media and SEO from a premium control surface built for execution visibility.</p>
+          <p className="mt-3">
+            Manage the live site content that powers Dockside projects, page copy and client proof.
+          </p>
         </div>
         <Activity className="size-8 text-primary" />
       </div>
@@ -38,19 +63,33 @@ export default async function AdminPage() {
         ))}
       </div>
       <section className="admin-table-shell">
-        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-[18px] border border-white/10 bg-black/20 p-5">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">Portfolio health</p>
-            <div className="mt-6 h-56 rounded-2xl border border-primary/15 bg-[linear-gradient(135deg,rgba(201,99,52,0.2),transparent_42%),repeating-linear-gradient(90deg,rgba(255,255,255,0.04)_0_1px,transparent_1px_48px)]" />
-          </div>
-          <div className="rounded-[18px] border border-white/10 bg-black/20 p-5">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-primary">Execution queue</p>
-            <div className="mt-6 grid gap-3">
-              {["Project media uploads", "Testimonial publishing", "SEO route updates", "Quote request review"].map((item) => (
-                <span key={item} className="rounded-full border border-white/10 px-4 py-3 text-sm text-muted-foreground">{item}</span>
-              ))}
-            </div>
-          </div>
+        <div className="mb-6">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-primary">Live content controls</p>
+          <h2 className="mt-2 text-2xl font-semibold">Edit here. See it reflected on the website.</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {controls.map((control) => {
+            const Icon = control.icon;
+            return (
+              <Link
+                key={control.href}
+                href={control.href}
+                className="group rounded-[18px] border border-white/10 bg-black/25 p-5 transition hover:-translate-y-1 hover:border-primary/45 hover:bg-primary/5"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="rounded-md border border-primary/25 bg-primary/10 p-2 text-primary">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <ArrowRight className="size-5 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-primary" aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold">{control.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{control.text}</p>
+                <p className="mt-4 border-t border-white/10 pt-4 text-xs uppercase tracking-[0.12em] text-primary/80">
+                  {control.impact}
+                </p>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>

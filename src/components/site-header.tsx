@@ -11,7 +11,6 @@ const navItems = [
   ["About Us", "/about"],
   ["Services", "/services"],
   ["Projects", "/projects"],
-  ["Testimonials", "/testimonials"],
   ["Careers", "/careers"],
   ["Contact", "/contact"],
 ];
@@ -22,10 +21,25 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80);
+    let frame = 0;
+
+    const updateScrolled = () => {
+      frame = 0;
+      const nextScrolled = window.scrollY > 80;
+      setScrolled((current) => (current === nextScrolled ? current : nextScrolled));
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateScrolled);
+    };
+
     onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   useEffect(() => {

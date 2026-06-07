@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { EnterpriseTrustBar } from "@/components/enterprise-proof";
 import { PageHero } from "@/components/page-hero";
 import { SiteContentSections } from "@/components/site-content-sections";
 import { serviceCategories } from "@/lib/content";
@@ -28,6 +29,7 @@ export default async function ServiceDetailPage({
         description={page?.heroDescription ?? service.description}
         image={page?.heroImage ?? service.image}
       />
+      <EnterpriseTrustBar />
       <SiteContentSections sections={page?.sections ?? []} />
     </>
   );

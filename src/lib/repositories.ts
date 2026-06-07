@@ -17,24 +17,79 @@ import {
   type SitePageSection,
 } from "@/lib/site-content";
 
+const PUBLIC_DATABASE_READ_TIMEOUT_MS = 6000;
+const PUBLIC_DATABASE_RETRY_COOLDOWN_MS = 60_000;
+let publicDatabaseUnavailableUntil = 0;
+
+function markPublicDatabaseUnavailable() {
+  publicDatabaseUnavailableUntil = Date.now() + PUBLIC_DATABASE_RETRY_COOLDOWN_MS;
+}
+
+async function withDatabaseFallback<T>(operation: () => Promise<T>, fallback: T): Promise<T> {
+  if (Date.now() < publicDatabaseUnavailableUntil) return fallback;
+
+  let timeoutId: ReturnType<typeof setTimeout> | undefined;
+  const query = operation().catch(() => {
+    markPublicDatabaseUnavailable();
+    return fallback;
+  });
+  const timeout = new Promise<T>((resolve) => {
+    timeoutId = setTimeout(() => {
+      markPublicDatabaseUnavailable();
+      resolve(fallback);
+    }, PUBLIC_DATABASE_READ_TIMEOUT_MS);
+  });
+
+  try {
+    return await Promise.race([query, timeout]);
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
+}
+
 function normalizeProject(project: ProjectView): ProjectView {
   return {
     ...project,
     status: project.status as ProjectStatus,
     gallery: project.gallery ?? [],
     servicesUsed: project.servicesUsed ?? [],
+    keyAchievements: project.keyAchievements ?? [],
   };
 }
 
-function normalizeSections(value: Prisma.JsonValue, fallback: SitePageSection[]) {
-  return Array.isArray(value) ? (value as SitePageSection[]) : fallback;
+function normalizeSections(slug: string, value: Prisma.JsonValue, fallback: SitePageSection[]) {
+  if (!Array.isArray(value)) return fallback;
+
+  let sections = value as SitePageSection[];
+  if (slug === "about") {
+    const fallbackCertifications = fallback.find((section) => section.id === "certifications");
+    const fallbackImageByTitle = new Map(
+      fallbackCertifications?.items
+        ?.filter((item) => item.image)
+        .map((item) => [item.title, item.image]) ?? [],
+    );
+
+    if (fallbackImageByTitle.size) {
+      sections = sections.map((section) => {
+        if (section.id !== "certifications" || !section.items?.length) return section;
+        return {
+          ...section,
+          items: section.items.map((item) => ({
+            ...item,
+            image: item.image ?? fallbackImageByTitle.get(item.title),
+          })),
+        };
+      });
+    }
+  }
+
+  return sections;
 }
 
 const staleDefaultHeroImages: Record<string, string[]> = {
   about: [industrialImages.structure],
   services: [industrialImages.highRise],
   projects: [industrialImages.hero, "/projects-hero-logistics.jpg"],
-  testimonials: [industrialImages.structure],
   careers: [industrialImages.crane],
 };
 
@@ -59,6 +114,21 @@ function normalizeSitePage(
   },
   fallback?: EditableSitePage | null,
 ): EditableSitePage {
+  if (fallback && page.slug === "about" && Array.isArray(page.sections)) {
+    const sectionIds = new Set((page.sections as SitePageSection[]).map((section) => section.id));
+    const hasPremiumAboutStructure = [
+      "company-snapshot",
+      "who-we-are",
+      "project-exposure",
+      "corporate-profile",
+      "about-final-cta",
+    ].every((id) => sectionIds.has(id));
+
+    if (!hasPremiumAboutStructure) {
+      return { ...fallback, published: page.published };
+    }
+  }
+
   return {
     slug: page.slug,
     title: page.title || fallback?.title || page.slug,
@@ -66,7 +136,7 @@ function normalizeSitePage(
     heroTitle: page.heroTitle || fallback?.heroTitle || page.title,
     heroDescription: page.heroDescription || fallback?.heroDescription || page.description,
     heroImage: normalizeHeroImage(page.slug, page.heroImage, fallback),
-    sections: normalizeSections(page.sections, fallback?.sections ?? []),
+    sections: normalizeSections(page.slug, page.sections, fallback?.sections ?? []),
     published: page.published,
   };
 }
@@ -74,16 +144,14 @@ function normalizeSitePage(
 export const getProjects = cache(async (): Promise<ProjectView[]> => {
   if (!canUseDatabase()) return seedProjects;
 
-  try {
+  return withDatabaseFallback(async () => {
     const projects = await getPrisma().project.findMany({
       where: { published: true },
       include: { testimonial: true },
       orderBy: [{ featured: "desc" }, { updatedAt: "desc" }],
     });
     return projects.map(normalizeProject);
-  } catch {
-    return seedProjects;
-  }
+  }, seedProjects);
 });
 
 export const getFeaturedProjects = cache(async () => {
@@ -99,80 +167,27 @@ export const getProjectBySlug = cache(async (slug: string) => {
 export const getPosts = cache(async (): Promise<PostView[]> => {
   if (!canUseDatabase()) return seedPosts;
 
-  try {
-    return await getPrisma().post.findMany({
-      where: { published: true },
-      orderBy: { updatedAt: "desc" },
-    });
-  } catch {
-    return seedPosts;
-  }
+  return withDatabaseFallback(
+    () =>
+      getPrisma().post.findMany({
+        where: { published: true },
+        orderBy: { updatedAt: "desc" },
+      }),
+    seedPosts,
+  );
 });
 
 export const getClients = cache(async (): Promise<ClientView[]> => {
   if (!canUseDatabase()) return seedClients;
 
-  try {
-    return await getPrisma().client.findMany({
-      where: { featured: true },
-      orderBy: { updatedAt: "desc" },
-    });
-  } catch {
-    return seedClients;
-  }
-});
-
-export type TestimonialView = {
-  id: string;
-  quote: string;
-  personName: string;
-  designation: string;
-  company: string;
-  avatar?: string | null;
-  projectTitle?: string | null;
-  projectSlug?: string | null;
-};
-
-const seedTestimonials: TestimonialView[] = seedProjects.flatMap((project) =>
-  project.testimonial
-    ? [
-        {
-          id: `testimonial-${project.slug}`,
-          quote: project.testimonial.quote,
-          personName: project.testimonial.personName,
-          designation: project.testimonial.designation,
-          company: project.testimonial.company,
-          avatar: project.testimonial.avatar,
-          projectTitle: project.title,
-          projectSlug: project.slug,
-        },
-      ]
-    : [],
-);
-
-export const getTestimonials = cache(async (): Promise<TestimonialView[]> => {
-  if (!canUseDatabase()) return seedTestimonials;
-
-  try {
-    const rows = await getPrisma().testimonial.findMany({
-      where: { published: true },
-      include: { project: { select: { title: true, slug: true } } },
-      orderBy: { updatedAt: "desc" },
-    });
-
-    return rows.map((row) => ({
-      id: row.id,
-      quote: row.quote,
-      personName: row.personName,
-      designation: row.designation,
-      company: row.company,
-      avatar: row.avatar,
-      projectTitle: row.project?.title,
-      projectSlug: row.project?.slug,
-    }));
-  } catch {
-    return seedTestimonials;
-  }
+  return withDatabaseFallback(
+    () =>
+      getPrisma().client.findMany({
+        where: { featured: true },
+        orderBy: { updatedAt: "desc" },
+      }),
+    seedClients,
+  );
 });
 
 export const getPostBySlug = cache(async (slug: string) => {
@@ -183,7 +198,7 @@ export const getPostBySlug = cache(async (slug: string) => {
 export const getSitePages = cache(async (): Promise<EditableSitePage[]> => {
   if (!canUseDatabase()) return defaultSitePages;
 
-  try {
+  return withDatabaseFallback(async () => {
     const rows = await getPrisma().sitePage.findMany({
       where: { slug: { not: "insights" } },
       orderBy: [{ slug: "asc" }],
@@ -196,21 +211,17 @@ export const getSitePages = cache(async (): Promise<EditableSitePage[]> => {
     });
     const customPages = [...rowBySlug.values()].map((row) => normalizeSitePage(row));
     return [...merged, ...customPages];
-  } catch {
-    return defaultSitePages;
-  }
+  }, defaultSitePages);
 });
 
 export const getSitePage = cache(async (slug: string): Promise<EditableSitePage | null> => {
   const fallback = getDefaultSitePage(slug);
   if (!canUseDatabase()) return fallback;
 
-  try {
+  return withDatabaseFallback(async () => {
     const row = await getPrisma().sitePage.findUnique({ where: { slug } });
     return row ? normalizeSitePage(row, fallback) : fallback;
-  } catch {
-    return fallback;
-  }
+  }, fallback);
 });
 
 export async function getAdminMetrics() {

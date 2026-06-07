@@ -1,20 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 
+export const DOCKSIDE_LOGO_SRC = "/brand/dockside-company-logo.png";
+
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`industrial-wordmark flex items-center gap-3 ${className}`} aria-label="Dockside home">
-      {/* We use an overflow-hidden container to effectively "crop" the favicon if it has white edges */}
-      <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-[rgba(213,161,94,0.42)] bg-gradient-to-br from-[#c9633466] to-[#d5a15e14]">
+      <div className="industrial-wordmark__logo relative shrink-0">
         <Image
-          src="/favicon.svg"
-          alt="Dockside Logo"
-          width={64}
-          height={64}
-          className="absolute max-w-none scale-[1.35] object-cover" // Scale up to crop out white borders if any
+          src={DOCKSIDE_LOGO_SRC}
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 88px, 72px"
+          className="industrial-wordmark__logo-image"
         />
       </div>
-      <div className="flex flex-col">
+      <div className="industrial-wordmark__type flex flex-col">
         <span className="font-display text-xl uppercase tracking-wider text-white">Dockside</span>
         <span className="text-[9px] uppercase tracking-widest text-[#f6f1e894]">Constructions</span>
       </div>

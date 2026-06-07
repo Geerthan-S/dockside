@@ -1,10 +1,16 @@
 import {
-  certifications,
+  employeeBenefits,
   faqs,
+  homeReferenceImages,
   industrialImages,
-  industries,
+  projectReferenceImages,
+  applicationTimeline,
+  careerOpenings,
+  certificationCertificates,
+  leadershipProfiles,
+  seedProjects,
   serviceCategories,
-  technicalCapabilities,
+  technicalCapabilityCards,
 } from "@/lib/content";
 
 export type SitePageItem = {
@@ -21,11 +27,33 @@ export type SitePageSection = {
   label: string;
   heading: string;
   body?: string;
-  layout?: "grid" | "split" | "timeline" | "gallery" | "faq" | "cta" | "list";
+  layout?:
+    | "grid"
+    | "split"
+    | "timeline"
+    | "gallery"
+    | "faq"
+    | "cta"
+    | "list"
+    | "metrics"
+    | "intro"
+    | "approach"
+    | "leadership"
+    | "certifications"
+    | "industries"
+    | "project-exposure"
+    | "why-trust"
+    | "profile-download"
+    | "final-cta";
   media?: string;
   items?: SitePageItem[];
   faqs?: Array<{ question: string; answer: string }>;
   cta?: {
+    label: string;
+    href: string;
+    download?: boolean;
+  };
+  ctaSecondary?: {
     label: string;
     href: string;
   };
@@ -51,7 +79,12 @@ const serviceSectionItems = serviceCategories.map((service) => ({
   text: service.description,
   href: `/services/${service.slug}`,
   image: service.image,
-  items: service.deliverables.slice(0, 3),
+  meta: "Service line",
+  items: [
+    `Benefit: ${service.benefits[0]}`,
+    `Typical scope: ${service.deliverables.slice(0, 2).join(", ")}`,
+    `Example deliverables: ${service.deliverables.slice(2, 4).join(", ")}`,
+  ],
 }));
 
 const defaultTopLevelPages: EditableSitePage[] = [
@@ -60,67 +93,57 @@ const defaultTopLevelPages: EditableSitePage[] = [
     title: "Home",
     description:
       "Premium enterprise homepage for Dockside Constructions Private Limited.",
-    heroTitle: "Engineering-Led Infrastructure|Delivered With Discipline",
+    heroTitle: "ENGINEERING-LED|INFRASTRUCTURE|DELIVERED WITH|DISCIPLINE.",
     heroDescription:
-      "Dockside Constructions Private Limited delivers industrial, commercial, residential and public-sector projects with disciplined planning, safety-led execution and long-term reliability.",
-    heroImage: industrialImages.heroCinematic,
+      "Industrial, commercial and infrastructure projects executed through engineering expertise, structured planning and proven delivery systems.",
+    heroImage: homeReferenceImages.hero,
     published: true,
     sections: [
       {
         id: "company-introduction",
-        label: "Company Introduction",
-        heading: "An infrastructure company built around control, clarity and execution discipline.",
+        label: "About Dockside",
+        heading: "ENGINEERING EXCELLENCE. EXECUTION CERTAINTY.",
         body:
-          "Dockside Constructions Private Limited is based in Tamil Nadu, India, and serves corporate clients, industrial organizations, logistics operators, infrastructure developers and government bodies. The company combines engineering leadership, trained site teams and ISO-certified systems to deliver dependable construction outcomes.",
+          "Dockside Constructions helps owners move from scope to handover with disciplined planning, documented systems and accountable site execution.",
         layout: "split",
-        media: industrialImages.site,
+        media: homeReferenceImages.about,
+        cta: { label: "ABOUT US", href: "/about" },
         items: [
-          {
-            title: "Engineering leadership",
-            text: "Project planning, quantities, drawings and field coordination are handled through experienced technical supervision.",
-          },
-          {
-            title: "Execution reliability",
-            text: "Civil, structural, utility and fit-out scopes are sequenced around safety, QA and milestone visibility.",
-          },
-          {
-            title: "Documented delivery",
-            text: "Handover is supported by inspections, records, closeout discipline and client-ready communication.",
-          },
+          { title: "Engineering-led planning" },
+          { title: "ISO-certified processes" },
+          { title: "Dedicated project controls" },
+          { title: "On-time delivery culture" },
+          { title: "Experienced site teams" },
         ],
       },
       {
         id: "core-services-overview",
         label: "Core Services Overview",
-        heading: "Five core service lines supported by broader technical infrastructure capabilities.",
+        heading: "OUR CORE CAPABILITIES",
         body:
-          "The public website surfaces the five core services clearly, while technical capabilities such as roads, drainage, utilities, RCC and structural works remain visible for enterprise buyers.",
+          "Industrial, commercial, residential, renovation and interior scopes supported by broader technical infrastructure capability.",
         layout: "grid",
         items: serviceSectionItems,
       },
       {
         id: "why-choose-us",
-        label: "Why Choose Us",
-        heading: "Why Dockside is suited to serious construction and infrastructure work.",
+        label: "Why Dockside",
+        heading: "WHY CLIENTS CHOOSE DOCKSIDE.",
         body:
-          "The brand should feel organized, technically competent and capable of handling scale. These proof points help visitors understand the operating standards behind the work.",
-        layout: "grid",
+          "Dockside is built for clients who expect engineering leadership, disciplined safety and dependable delivery.",
+        layout: "why-trust",
         items: [
           {
-            title: "Industrial construction expertise",
-            text: "Repeat execution in production-support, logistics and industrial environments.",
+            title: "ENGINEERING",
+            text: "Technical planning, design coordination and execution control.",
           },
           {
-            title: "ISO-certified systems",
-            text: "Quality, environmental and occupational safety systems are embedded into the company profile.",
+            title: "SAFETY",
+            text: "ISO-compliant systems with disciplined site practices.",
           },
           {
-            title: "Public infrastructure experience",
-            text: "Road, drainage, site development and government-facing works demonstrate execution range.",
-          },
-          {
-            title: "Safety-focused culture",
-            text: "Work is planned around site discipline, risk controls and responsible handover.",
+            title: "DELIVERY",
+            text: "Milestone-driven execution with transparent reporting.",
           },
         ],
       },
@@ -133,13 +156,13 @@ const defaultTopLevelPages: EditableSitePage[] = [
       },
       {
         id: "get-a-quote-cta",
-        label: "Get a Quote CTA",
-        heading: "Share your scope and get routed to the right technical team.",
+        label: "Final CTA",
+        heading: "READY TO DISCUSS YOUR NEXT PROJECT?",
         body:
-          "Use the quote form to submit project type, service need, budget range, site location and supporting documents or links.",
+          "Connect with Dockside's engineering and project delivery teams.",
         layout: "cta",
         media: industrialImages.crane,
-        cta: { label: "Request a quote", href: "/get-quote" },
+        cta: { label: "GET A QUOTE", href: "/get-quote" },
       },
     ],
   },
@@ -147,121 +170,145 @@ const defaultTopLevelPages: EditableSitePage[] = [
     slug: "about",
     title: "About",
     description:
-      "Company overview, story, leadership, values, certifications and industries served.",
-    heroTitle: "A Professionally Driven Infrastructure Company",
+      "Engineering-led company profile, leadership, certifications, project exposure and trust proof.",
+    heroTitle: "An Engineering-Led|Company Built For|Reliable Project Delivery.",
     heroDescription:
-      "Dockside delivers engineering, industrial, commercial, residential and public infrastructure projects with quality, safety, reliability and precision.",
+      "Dockside Constructions delivers industrial, commercial and infrastructure projects through engineering expertise, disciplined execution and long-term client commitment.",
     heroImage: industrialImages.aboutHero,
     published: true,
     sections: [
       {
-        id: "company-overview",
-        label: "Company Overview",
-        heading: "Dockside Constructions Private Limited operates as an engineering-led infrastructure partner.",
+        id: "company-snapshot",
+        label: "Company Snapshot",
+        heading: "At a glance",
+        layout: "metrics",
+        items: [
+          { title: "12+", text: "Years Experience" },
+          { title: "35+", text: "Clients Served" },
+          { title: "65+", text: "Projects Delivered" },
+          { title: "20+", text: "Industrial Works" },
+          { title: "3", text: "ISO Certifications" },
+        ],
+      },
+      {
+        id: "who-we-are",
+        label: "Who We Are",
+        heading: "Built on discipline. Driven by engineering.",
         body:
-          "The company is based in Tamil Nadu and serves corporate clients, industrial organizations, logistics operators, infrastructure developers and government bodies. Its work spans civil, structural, site development, utilities, interiors and public infrastructure scopes.",
-        layout: "split",
+          "Dockside Constructions is a professionally driven construction and infrastructure company focused on delivering industrial, commercial and public-sector projects.\n\nThrough structured planning, technical expertise and quality-focused execution, we help clients transform concepts into dependable long-term assets.",
+        layout: "intro",
         media: industrialImages.planning,
-        items: [
-          { title: "Quality", text: "QA-led construction controls and inspection discipline." },
-          { title: "Safety", text: "Occupational health and safety practices aligned with ISO systems." },
-          { title: "Reliability", text: "Timely execution, accountable coordination and owner-ready handover." },
-        ],
+        cta: { label: "Download company profile", href: "/Dockside%20Business%20Profile.pdf", download: true },
       },
       {
-        id: "our-story",
-        label: "Our Story",
-        heading: "Built through repeat execution across industrial, logistics and public-sector environments.",
-        body:
-          "Dockside's reputation is shaped by practical execution: repeat industrial works, large-format land development, civil and structural programs and infrastructure support for high-accountability clients.",
-        layout: "split",
-        media: industrialImages.foundation,
-      },
-      {
-        id: "vision-mission",
-        label: "Vision & Mission",
-        heading: "A clear direction for responsible infrastructure delivery.",
-        layout: "grid",
+        id: "our-approach",
+        label: "Our Approach",
+        heading: "How we think",
+        layout: "approach",
         items: [
           {
-            title: "Vision",
-            text:
-              "To be a benchmark-driven infrastructure company delivering world-class construction solutions and contributing to national growth through innovation, precision and sustainable development.",
+            title: "Engineering First",
+            text: "Every decision is guided by technical expertise and practical execution.",
           },
           {
-            title: "Mission",
-            text:
-              "To deliver projects with uncompromising quality, safety and efficiency while creating long-term client value and empowering the workforce.",
+            title: "Execution Discipline",
+            text: "Structured planning and controlled delivery drive project success.",
           },
-        ],
-      },
-      {
-        id: "core-values",
-        label: "Core Values",
-        heading: "The operating principles behind Dockside's delivery culture.",
-        layout: "grid",
-        items: [
-          { title: "Discipline", text: "Plan clearly, coordinate responsibly and document what matters." },
-          { title: "Precision", text: "Respect drawings, quantities, sequencing and technical standards." },
-          { title: "Accountability", text: "Keep clients informed and own delivery commitments." },
-          { title: "Sustainability", text: "Build with environmental responsibility and long-term asset value in mind." },
+          {
+            title: "Long-Term Value",
+            text: "Projects are built for performance, durability and reliability.",
+          },
         ],
       },
       {
         id: "leadership-team",
         label: "Leadership Team",
-        heading: "Leadership across company direction, engineering, projects and strategy.",
-        layout: "grid",
-        items: [
-          {
-            title: "Ms. Kalaimakalle Alice",
-            meta: "Managing Director",
-            text:
-              "Drives quality, growth and operational excellence with a focus on client satisfaction and long-term value creation.",
-          },
-          {
-            title: "Ms. Viviya Reddy",
-            meta: "Director - Technical",
-            text:
-              "Civil engineering professional focused on project execution, design coordination and engineering management.",
-          },
-          {
-            title: "Mr. Sravan Reddy",
-            meta: "Director - Projects",
-            text:
-              "Construction professional focused on execution, project management, cost optimization and timely delivery.",
-          },
-          {
-            title: "Mr. R. Senthamizhselvan",
-            meta: "Director - Engineering & Strategy",
-            text:
-              "Structural engineering and infrastructure development professional guiding technical decisions and growth.",
-          },
-        ],
+        heading: "Leadership that drives project success",
+        layout: "leadership",
+        items: leadershipProfiles.map((profile, index) => ({
+          ...profile,
+          image: [
+            industrialImages.planning,
+            industrialImages.site,
+            industrialImages.foundation,
+            industrialImages.structure,
+          ][index],
+          text: "",
+        })),
       },
       {
         id: "certifications",
         label: "Certifications",
-        heading: "ISO-certified systems for quality, environment and occupational safety.",
-        layout: "list",
-        items: certifications.map((item) => ({ title: item })),
+        heading: "Certified systems. Consistent standards.",
+        layout: "certifications",
+        items: certificationCertificates.map((certificate) => ({
+          title: certificate.code.split(":")[0],
+          text: `${certificate.code} ${certificate.title} - Certificate ${certificate.certificateNo}`,
+          image: certificate.image,
+        })),
       },
       {
         id: "industries-we-serve",
         label: "Industries We Serve",
-        heading: "Sectors that require organized construction delivery.",
-        layout: "grid",
-        items: industries.map((industry) => ({ title: industry })),
+        heading: "Industries we support",
+        layout: "industries",
+        items: [
+          { title: "Industrial Manufacturing", text: "Factories, production facilities and industrial support infrastructure." },
+          { title: "Logistics & Warehousing", text: "Distribution centers, industrial parks and logistics developments." },
+          { title: "Commercial Development", text: "Office spaces, commercial complexes and mixed-use developments." },
+          { title: "Government Infrastructure", text: "Roads, drainage systems, public works and civic infrastructure." },
+          { title: "Residential Development", text: "Housing projects, structural construction and community developments." },
+          { title: "Institutional Projects", text: "Educational, public-service and community-oriented facilities." },
+        ],
+      },
+      {
+        id: "project-exposure",
+        label: "Project Exposure",
+        heading: "Proven through project experience",
+        layout: "project-exposure",
+        cta: { label: "View project portfolio", href: "/projects" },
+        items: [
+          { title: "Whirlpool India", meta: "20+ Projects", text: "₹400+ Lakhs" },
+          { title: "PWD & DRDA", meta: "15+ Projects", text: "₹400+ Lakhs" },
+          { title: "Lodha Industrial Park", meta: "₹5000+ Lakhs (₹50+ Crores)" },
+          { title: "Adani Logistics", meta: "₹10 Crores" },
+          { title: "Chennai One IT SEZ", meta: "₹300+ Crores Overall Project Value" },
+        ],
       },
       {
         id: "why-dockside",
         label: "Why Dockside",
-        heading: "A serious construction company for buyers who value preparation and accountable field execution.",
+        heading: "Why clients trust Dockside",
+        layout: "why-trust",
+        items: [
+          { title: "Engineering Leadership" },
+          { title: "Industrial Expertise" },
+          { title: "ISO-Certified Systems" },
+          { title: "Infrastructure Capability" },
+          { title: "Safety Culture" },
+          { title: "Reliable Delivery" },
+        ],
+      },
+      {
+        id: "corporate-profile",
+        label: "Corporate Profile",
+        heading: "Explore our capabilities",
         body:
-          "Dockside communicates scale, credibility and technical competence without leaning on generic construction promises. The emphasis is practical: quality gates, safe work, reliable handover and professional coordination.",
-        layout: "cta",
+          "Learn more about Dockside's services, project portfolio and engineering expertise.",
+        layout: "profile-download",
         media: industrialImages.site,
-        cta: { label: "Discuss a project", href: "/contact" },
+        cta: { label: "Download profile", href: "/Dockside%20Business%20Profile.pdf", download: true },
+      },
+      {
+        id: "about-final-cta",
+        label: "Next Step",
+        heading: "Ready to discuss your next project?",
+        body:
+          "Connect directly with Dockside's engineering and project delivery teams.",
+        layout: "final-cta",
+        media: industrialImages.crane,
+        cta: { label: "Get a quote", href: "/get-quote" },
+        ctaSecondary: { label: "View projects", href: "/projects" },
       },
     ],
   },
@@ -288,9 +335,11 @@ const defaultTopLevelPages: EditableSitePage[] = [
       {
         id: "technical-capabilities",
         label: "Additional Technical Capabilities",
-        heading: "Technical capabilities that support complex construction programs.",
+        heading: "Capability cards connected to service delivery.",
+        body:
+          "These supporting capabilities turn service pages from a menu into a technical capability statement for corporate buyers.",
         layout: "grid",
-        items: technicalCapabilities.map((item) => ({ title: item })),
+        items: technicalCapabilityCards,
       },
     ],
   },
@@ -302,7 +351,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
     heroTitle: "Project Proof Across Industrial, Commercial And Infrastructure Work",
     heroDescription:
       "Selected programs for Whirlpool, Lodha Industrial Park, Adani Logistics, Chennai One IT SEZ and public infrastructure clients.",
-    heroImage: industrialImages.projectsHero,
+    heroImage: industrialImages.heroCinematic,
     published: true,
     sections: [
       {
@@ -312,7 +361,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
         body:
           "The project library highlights execution across active facilities, logistics assets, commercial campus development, public works and civil infrastructure.",
         layout: "split",
-        media: industrialImages.logisticsAerial,
+        media: projectReferenceImages.lodha,
       },
       {
         id: "project-categories",
@@ -326,57 +375,6 @@ const defaultTopLevelPages: EditableSitePage[] = [
           { title: "Project Gallery", text: "Visual proof from land development, structure, utility and site work." },
           { title: "Project Case Studies", text: "Deeper context on scope, value, timeline and execution outcomes." },
           { title: "Client Success Stories", text: "Repeat work and client-side delivery confidence across sectors." },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "testimonials",
-    title: "Testimonials",
-    description:
-      "Client testimonials, delivery confidence notes and project-linked feedback.",
-    heroTitle: "Client Confidence Connected To Real Project Delivery",
-    heroDescription:
-      "Client feedback, repeat-work proof and project-linked confidence notes from Dockside delivery programs.",
-    heroImage: industrialImages.testimonialsHero,
-    published: true,
-    sections: [
-      {
-        id: "testimonial-context",
-        label: "Client Testimonials",
-        heading: "Feedback should prove confidence, not just praise.",
-        body:
-          "The testimonial page is structured around delivery confidence: project association, client role, sector context and the operating discipline Dockside brought to site.",
-        layout: "grid",
-        items: [
-          {
-            title: "Project-linked feedback",
-            text: "Client notes connect back to real scopes such as Whirlpool, Lodha Industrial Park and logistics infrastructure works.",
-          },
-          {
-            title: "Delivery credibility",
-            text: "The page emphasizes execution quality, coordination, site discipline and practical reliability.",
-          },
-          {
-            title: "CMS managed",
-            text: "Admin users can create and publish testimonials through the Testimonials panel.",
-          },
-          {
-            title: "Useful for conversion",
-            text: "Testimonials sit before inquiry decisions and support confidence for quote and contact flows.",
-          },
-        ],
-      },
-      {
-        id: "testimonial-guidelines",
-        label: "Content Guidance",
-        heading: "What a strong Dockside testimonial should include.",
-        layout: "list",
-        items: [
-          { title: "Client or project-side designation" },
-          { title: "Relevant company or sector context" },
-          { title: "Specific delivery quality, coordination or safety proof" },
-          { title: "Optional project association for case-study linking" },
         ],
       },
     ],
@@ -421,12 +419,21 @@ const defaultTopLevelPages: EditableSitePage[] = [
         label: "Current Openings",
         heading: "Roles currently useful to Dockside's project delivery engine.",
         layout: "list",
-        items: [
-          { title: "Project Manager - Industrial Civil" },
-          { title: "Planning Engineer" },
-          { title: "Safety Officer" },
-          { title: "QA/QC Engineer" },
-        ],
+        items: careerOpenings,
+      },
+      {
+        id: "employee-benefits",
+        label: "Employee Benefits",
+        heading: "Professional growth shaped by real site exposure.",
+        layout: "grid",
+        items: employeeBenefits,
+      },
+      {
+        id: "application-process",
+        label: "Application Process",
+        heading: "From application to onboarding, the path is clear.",
+        layout: "timeline",
+        items: applicationTimeline,
       },
       {
         id: "internship-opportunities",
@@ -454,15 +461,28 @@ const defaultTopLevelPages: EditableSitePage[] = [
       {
         id: "office-information",
         label: "Office Location",
-        heading: "Registered office and direct contact channels.",
+        heading: "Registered office, response promise and direct contact channels.",
         body: "No.56, V.G.P. Nagar East, Salamedu, Villupuram - 605401",
         layout: "grid",
         items: [
           { title: "Phone Number", text: "+91 89259 22737", href: "tel:+918925922737" },
           { title: "Email Address", text: "admin@docksideconstructions.com", href: "mailto:admin@docksideconstructions.com" },
+          { title: "Response Time Promise", text: "Every serious project enquiry is reviewed by the appropriate engineering or delivery team." },
+          { title: "Business Hours", text: "Monday to Saturday, 9:30 AM to 6:30 PM IST." },
           { title: "WhatsApp Chat", text: "+91 89259 22737", href: "https://wa.me/918925922737" },
           { title: "Google Maps", text: "Open Dockside's registered office location.", href: "https://www.google.com/maps/search/?api=1&query=No.56%20V.G.P.%20Nagar%20East%20Salamedu%20Villupuram%20605401" },
-          { title: "Social Media Links", text: "LinkedIn and Instagram profiles can be added here from the admin panel." },
+          { title: "Social Media Links", text: "LinkedIn, Instagram and corporate updates." },
+        ],
+      },
+      {
+        id: "department-contacts",
+        label: "Direct Department Contacts",
+        heading: "Route your enquiry to the right team faster.",
+        layout: "grid",
+        items: [
+          { title: "Project Enquiries", text: "Industrial, commercial, infrastructure and site-development discussions.", href: "mailto:admin@docksideconstructions.com" },
+          { title: "Engineering Review", text: "Drawings, quantities, technical scope and feasibility clarifications.", href: "mailto:admin@docksideconstructions.com" },
+          { title: "Careers & Internships", text: "Site roles, engineering development and practical learning opportunities.", href: "/careers" },
         ],
       },
     ],
@@ -515,6 +535,28 @@ const defaultServicePages: EditableSitePage[] = serviceCategories.map((service) 
       items: service.deliverables.map((item) => ({ title: item })),
     },
     {
+      id: "scope-benefits-deliverables",
+      label: "Scope & Benefits",
+      heading: "What owners can expect from this service line.",
+      body: service.proof,
+      layout: "grid",
+      items: [
+        { title: "Key benefits", items: service.benefits },
+        { title: "Typical project scope", items: service.deliverables },
+        {
+          title: "Related project examples",
+          items: seedProjects
+            .filter((project) =>
+              project.servicesUsed.some((entry) =>
+                entry.toLowerCase().includes(service.title.split(" ")[0].toLowerCase()),
+              ),
+            )
+            .slice(0, 3)
+            .map((project) => project.title),
+        },
+      ],
+    },
+    {
       id: "process",
       label: "Process",
       heading: `How Dockside manages ${service.title.toLowerCase()}.`,
@@ -559,8 +601,6 @@ export const sitePageRouteBySlug = new Map<string, string>([
   ["about", "/about"],
   ["services", "/services"],
   ["projects", "/projects"],
-  ["testimonials", "/testimonials"],
-  ["insights", "/testimonials"],
   ["careers", "/careers"],
   ["contact", "/contact"],
   ["get-quote", "/get-quote"],

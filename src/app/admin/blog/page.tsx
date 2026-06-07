@@ -17,7 +17,7 @@ export default async function AdminBlogPage() {
       <div>
         <h1 className="text-3xl font-semibold">Articles CMS</h1>
         <p className="mt-2 text-muted-foreground">
-          Keep longer-form company articles here. The main public navigation now points to testimonials.
+          Keep longer-form company articles here for future project and company updates.
         </p>
         <div className="mt-8 grid gap-3">
           {posts.map((post) => (

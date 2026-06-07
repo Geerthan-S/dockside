@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 export function CustomCursor() {
   const [mounted, setMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const isVisibleRef = useRef(false);
 
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
@@ -16,16 +17,31 @@ export function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    setMounted(true);
+    const shouldDisableCursor = window.matchMedia(
+      "(pointer: coarse), (max-width: 899px), (prefers-reduced-motion: reduce)",
+    ).matches;
 
-    const moveCursor = (e: MouseEvent) => {
+    if (shouldDisableCursor) return;
+
+    const mountFrame = window.requestAnimationFrame(() => setMounted(true));
+
+    const moveCursor = (e: PointerEvent) => {
       cursorX.set(e.clientX - 16);
       cursorY.set(e.clientY - 16);
-      setIsVisible(true);
+      if (!isVisibleRef.current) {
+        isVisibleRef.current = true;
+        setIsVisible(true);
+      }
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
+    const handleMouseLeave = () => {
+      isVisibleRef.current = false;
+      setIsVisible(false);
+    };
+    const handleMouseEnter = () => {
+      isVisibleRef.current = true;
+      setIsVisible(true);
+    };
     const hoverableSelector = "a, button, [role='button'], input, select, textarea, .hoverable";
     const handlePointerOver = (event: PointerEvent) => {
       setIsHovering(Boolean((event.target as Element | null)?.closest(hoverableSelector)));
@@ -35,14 +51,15 @@ export function CustomCursor() {
       if (!nextTarget?.closest(hoverableSelector)) setIsHovering(false);
     };
 
-    window.addEventListener("mousemove", moveCursor);
+    window.addEventListener("pointermove", moveCursor, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
     document.addEventListener("pointerover", handlePointerOver);
     document.addEventListener("pointerout", handlePointerOut);
 
     return () => {
-      window.removeEventListener("mousemove", moveCursor);
+      window.cancelAnimationFrame(mountFrame);
+      window.removeEventListener("pointermove", moveCursor);
       document.removeEventListener("mouseleave", handleMouseLeave);
       document.removeEventListener("mouseenter", handleMouseEnter);
       document.removeEventListener("pointerover", handlePointerOver);
@@ -58,6 +75,7 @@ export function CustomCursor() {
       style={{
         x: cursorXSpring,
         y: cursorYSpring,
+        display: isVisible ? "block" : "none",
         opacity: isVisible ? 1 : 0,
         backgroundColor: "white",
       }}

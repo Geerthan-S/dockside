@@ -54,9 +54,11 @@ export default async function AdminSiteContentEditPage({
           Configure DATABASE_URL and run Prisma migrations to enable writes.
         </p>
       ) : null}
-      {flags.error === "sections" ? (
+      {flags.error ? (
         <p className="mt-5 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
-          Sections must be valid JSON and the top-level value must be an array.
+          {flags.error === "sections"
+            ? "Sections must be valid JSON and the top-level value must be an array."
+            : flags.error}
         </p>
       ) : null}
 

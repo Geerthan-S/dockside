@@ -1,7 +1,39 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { SitePageSection } from "@/lib/site-content";
+
+type SectionCta = NonNullable<SitePageSection["cta"]>;
+
+function SectionCtaLink({
+  cta,
+  variant = "fill",
+}: {
+  cta: SectionCta;
+  variant?: "fill" | "outline";
+}) {
+  const className = `studio-button studio-button--${variant}`;
+  const content = (
+    <>
+      {cta.label}
+      <ArrowRight className="size-4" aria-hidden="true" />
+    </>
+  );
+
+  if (cta.download) {
+    return (
+      <a className={className} download href={cta.href}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={cta.href} className={className}>
+      {content}
+    </Link>
+  );
+}
 
 function SectionItemCard({ item }: { item: NonNullable<SitePageSection["items"]>[number] }) {
   const content = (
@@ -38,6 +70,146 @@ function SectionItemCard({ item }: { item: NonNullable<SitePageSection["items"]>
 }
 
 function renderSectionBody(section: SitePageSection) {
+  if (section.layout === "metrics") {
+    return (
+      <div className="about-metric-grid" aria-label={section.heading}>
+        {section.items?.map((item) => (
+          <article key={item.title}>
+            <strong>{item.title}</strong>
+            {item.text ? <span>{item.text}</span> : null}
+          </article>
+        ))}
+      </div>
+    );
+  }
+
+  if (section.layout === "intro") {
+    const paragraphs = section.body?.split(/\n{2,}/).filter(Boolean) ?? [];
+    return (
+      <div className="about-intro-layout">
+        {section.media ? (
+          <div className="about-intro-media">
+            <Image src={section.media} alt="" fill sizes="(min-width: 1024px) 46vw, 92vw" />
+          </div>
+        ) : null}
+        <div className="about-intro-copy">
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          {section.cta ? <SectionCtaLink cta={section.cta} variant="outline" /> : null}
+        </div>
+      </div>
+    );
+  }
+
+  if (["approach", "industries", "why-trust"].includes(section.layout ?? "")) {
+    return (
+      <div className={`about-proof-grid about-proof-grid--${section.layout}`}>
+        {section.items?.map((item) => (
+          <article className="about-proof-card" key={item.title}>
+            <h3>{item.title}</h3>
+            {item.text ? <p>{item.text}</p> : null}
+          </article>
+        ))}
+      </div>
+    );
+  }
+
+  if (section.layout === "leadership") {
+    return (
+      <div className="about-leadership-grid">
+        {section.items?.map((item) => (
+          <article className="about-leadership-card" key={item.title}>
+            {item.image ? (
+              <div className="about-leadership-card__image">
+                <Image src={item.image} alt={`${item.title} temporary leadership visual`} fill sizes="(min-width: 1024px) 25vw, 92vw" />
+              </div>
+            ) : null}
+            <div>
+              <h3>{item.title}</h3>
+              {item.meta ? <span>{item.meta}</span> : null}
+              {item.items?.length ? (
+                <ul>
+                  {item.items.map((entry) => (
+                    <li key={entry}>{entry}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </article>
+        ))}
+      </div>
+    );
+  }
+
+  if (section.layout === "certifications") {
+    return (
+      <div className="about-certification-grid">
+        {section.items?.map((item) => (
+          <article key={item.title}>
+            {item.image ? (
+              <div className="about-certification-card__image">
+                <Image src={item.image} alt={`${item.title} certificate`} fill sizes="(min-width: 1024px) 28vw, 92vw" />
+              </div>
+            ) : null}
+            <strong>{item.title}</strong>
+            {item.text ? <span>{item.text}</span> : null}
+          </article>
+        ))}
+      </div>
+    );
+  }
+
+  if (section.layout === "project-exposure") {
+    return (
+      <div className="about-project-exposure">
+        <div className="about-project-exposure__grid">
+          {section.items?.map((item) => (
+            <article key={item.title}>
+              <h3>{item.title}</h3>
+              {item.meta ? <strong>{item.meta}</strong> : null}
+              {item.text ? <span>{item.text}</span> : null}
+            </article>
+          ))}
+        </div>
+        {section.cta ? <SectionCtaLink cta={section.cta} variant="outline" /> : null}
+      </div>
+    );
+  }
+
+  if (section.layout === "profile-download") {
+    return (
+      <div className="about-profile-download">
+        {section.media ? (
+          <div className="about-profile-download__media">
+            <Image src={section.media} alt="" fill sizes="(min-width: 1024px) 42vw, 92vw" />
+          </div>
+        ) : null}
+        <div>
+          {section.body ? <p>{section.body}</p> : null}
+          {section.cta ? <SectionCtaLink cta={section.cta} /> : null}
+        </div>
+      </div>
+    );
+  }
+
+  if (section.layout === "final-cta") {
+    return (
+      <div
+        className="about-final-cta"
+        style={section.media ? { backgroundImage: `url(${section.media})` } : undefined}
+      >
+        <div>
+          {section.body ? <p>{section.body}</p> : null}
+          <nav>
+            {section.cta ? <SectionCtaLink cta={section.cta} /> : null}
+            {section.ctaSecondary ? <SectionCtaLink cta={section.ctaSecondary} variant="outline" /> : null}
+          </nav>
+        </div>
+      </div>
+    );
+  }
+
   if (section.layout === "faq") {
     return (
       <div className="cms-faq-list">
@@ -60,10 +232,7 @@ function renderSectionBody(section: SitePageSection) {
         <div>
           {section.body ? <p>{section.body}</p> : null}
           {section.cta ? (
-            <Link href={section.cta.href} className="studio-button studio-button--fill">
-              {section.cta.label}
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            <SectionCtaLink cta={section.cta} />
           ) : null}
         </div>
       </div>
@@ -83,12 +252,33 @@ function renderSectionBody(section: SitePageSection) {
   }
 
   if (section.layout === "split") {
+    const isCompanyIntroduction = section.id === "company-introduction";
+
     return (
       <div className="cms-split-layout">
-        <div className="cms-section-grid">
-          {section.items?.map((item) => (
-            <SectionItemCard key={`${item.title}-${item.meta ?? ""}`} item={item} />
-          ))}
+        <div className="cms-split-copy">
+          {isCompanyIntroduction && section.items?.length ? (
+            <ul className="cms-section-checklist">
+              {section.items.map((item) => (
+                <li key={item.title}>
+                  <Check aria-hidden="true" />
+                  <span>{item.title}</span>
+                </li>
+              ))}
+            </ul>
+          ) : section.items?.length ? (
+            <div className="cms-section-grid">
+              {section.items.map((item) => (
+                <SectionItemCard key={`${item.title}-${item.meta ?? ""}`} item={item} />
+              ))}
+            </div>
+          ) : null}
+          {section.cta ? (
+            <Link href={section.cta.href} className="studio-button studio-button--outline cms-section-action">
+              {section.cta.label}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          ) : null}
         </div>
         {section.media ? (
           <div className="cms-split-media">
@@ -110,6 +300,7 @@ function renderSectionBody(section: SitePageSection) {
 
 export function SiteContentSections({ sections }: { sections: SitePageSection[] }) {
   if (!sections.length) return null;
+  const bodyInSection = new Set(["intro", "profile-download", "final-cta", "cta"]);
 
   return (
     <>
@@ -122,7 +313,7 @@ export function SiteContentSections({ sections }: { sections: SitePageSection[] 
           <div className="cms-section__header">
             <span>{section.label}</span>
             <h2>{section.heading}</h2>
-            {section.body && section.layout !== "cta" ? <p>{section.body}</p> : null}
+            {section.body && !bodyInSection.has(section.layout ?? "") ? <p>{section.body}</p> : null}
           </div>
           {renderSectionBody(section)}
         </section>

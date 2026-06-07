@@ -6,6 +6,7 @@ import { getProjectBySlug, getProjects } from "@/lib/repositories";
 
 function getExecutionBreakdown(project: Awaited<ReturnType<typeof getProjectBySlug>>) {
   if (!project) return [];
+  const works = project.servicesUsed.length ? project.servicesUsed : ["disciplined civil execution"];
 
   return [
     {
@@ -14,7 +15,7 @@ function getExecutionBreakdown(project: Awaited<ReturnType<typeof getProjectBySl
     },
     {
       title: "Engineering response",
-      text: `Dockside structured the work around ${project.servicesUsed.slice(0, 3).join(", ").toLowerCase()} with survey-led planning, vendor coordination, QA checkpoints and site supervision.`,
+      text: `Dockside structured the work around ${works.slice(0, 3).join(", ").toLowerCase()} with survey-led planning, vendor coordination, QA checkpoints and site supervision.`,
     },
     {
       title: "Execution controls",
@@ -25,11 +26,12 @@ function getExecutionBreakdown(project: Awaited<ReturnType<typeof getProjectBySl
 
 function getMilestones(project: Awaited<ReturnType<typeof getProjectBySlug>>) {
   if (!project) return [];
+  const works = project.servicesUsed.length ? project.servicesUsed : ["civil execution"];
 
   return [
     ["01", "Survey and scope lock", "Confirm quantities, site constraints, access routes and work packaging."],
     ["02", "Mobilization and sequencing", "Align manpower, equipment, vendor interfaces and safety method statements."],
-    ["03", "Civil execution and QA", `Execute ${project.servicesUsed.slice(0, 2).join(" and ").toLowerCase()} with inspection gates and measurement records.`],
+    ["03", "Civil execution and QA", `Execute ${works.slice(0, 2).join(" and ").toLowerCase()} with inspection gates and measurement records.`],
     ["04", "Closeout and handover", "Compile quality, safety and execution documentation for owner review."],
   ];
 }
@@ -69,6 +71,8 @@ export default async function ProjectDetailPage({
   if (!project) notFound();
   const breakdown = getExecutionBreakdown(project);
   const milestones = getMilestones(project);
+  const value = project.contractValue ?? project.projectValue;
+  const achievements = project.keyAchievements ?? [];
 
   return (
     <>
@@ -98,8 +102,24 @@ export default async function ProjectDetailPage({
               <span>Scope of work</span>
               <h2>{project.scopeOfWork}</h2>
             </div>
+            {project.clientOverview ? (
+              <section className="project-proof__client-overview">
+                <span>Client overview</span>
+                <p>{project.clientOverview}</p>
+              </section>
+            ) : null}
             <p>{project.body}</p>
           </div>
+          {achievements.length ? (
+            <section className="project-proof__achievements">
+              <span>Key achievements</span>
+              <div>
+                {achievements.map((achievement) => (
+                  <article key={achievement}>{achievement}</article>
+                ))}
+              </div>
+            </section>
+          ) : null}
           <div className="project-proof__breakdown">
             {breakdown.map((item) => (
               <section key={item.title}>
@@ -133,12 +153,16 @@ export default async function ProjectDetailPage({
         <aside className="glass-panel h-fit rounded-[24px] p-6">
           <h2 className="text-xl font-semibold">Project facts</h2>
           <div className="mt-6 grid gap-5 text-sm">
+            {project.clientType ? <p className="flex gap-3"><span className="font-mono text-primary">[ CLIENT ]</span> {project.clientType}</p> : null}
             <p className="flex gap-3"><span className="font-mono text-primary">[ LOC ]</span> {project.location}</p>
             <p className="flex gap-3"><span className="font-mono text-primary">[ TIME ]</span> {project.timeline}</p>
-            <p className="flex gap-3"><span className="font-mono text-primary">[ INR ]</span> {project.projectValue}</p>
+            {project.yearsAssociated ? <p className="flex gap-3"><span className="font-mono text-primary">[ YEARS ]</span> {project.yearsAssociated}</p> : null}
+            {project.projectCount ? <p className="flex gap-3"><span className="font-mono text-primary">[ COUNT ]</span> {project.projectCount}</p> : null}
+            <p className="flex gap-3"><span className="font-mono text-primary">[ VALUE ]</span> {value}</p>
             <p className="flex gap-3"><span className="font-mono text-primary">[ TYPE ]</span> {project.industry}</p>
           </div>
           <Separator className="my-6" />
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Nature of works</h3>
           <div className="flex flex-wrap gap-2">
             {project.servicesUsed.map((service) => (
               <span key={service} className="rounded-full border border-primary/20 px-3 py-1 text-xs text-muted-foreground">

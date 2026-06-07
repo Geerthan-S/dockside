@@ -1,117 +1,77 @@
 "use client";
 
 import { useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "@studio-freight/lenis";
+import { usePathname } from "next/navigation";
 
 export function LuxuryScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    const shouldSkipEnhancements =
+      pathname?.startsWith("/admin") || pathname === "/login";
+    const shouldUseNativeScroll = shouldSkipEnhancements || window.matchMedia(
+      "(max-width: 899px), (pointer: coarse), (prefers-reduced-motion: reduce)",
+    ).matches;
 
-    // Initialize Lenis
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-    });
+    if (shouldUseNativeScroll) {
+      document.documentElement.classList.remove("has-smooth-scroll");
+      return;
+    }
 
-    lenis.on("scroll", ScrollTrigger.update);
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    const timeout = window.setTimeout(async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled) return;
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0, 0);
-
-    const ctx = gsap.context(() => {
+      gsap.registerPlugin(ScrollTrigger);
       document.documentElement.classList.add("has-smooth-scroll");
 
-      gsap.utils.toArray<HTMLElement>("[data-text-reveal]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { yPercent: 18, opacity: 0, clipPath: "inset(0 0 100% 0)" },
-          {
-            yPercent: 0,
-            opacity: 1,
-            clipPath: "inset(0 0 0% 0)",
-            duration: 1.25,
-            ease: "power4.out",
-            scrollTrigger: { trigger: element, start: "top 82%", once: true },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-stagger-reveal]").forEach((scope) => {
-        gsap.fromTo(
-          scope.children,
-          { y: 36, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.95,
-            stagger: 0.09,
-            ease: "power3.out",
-            scrollTrigger: { trigger: scope, start: "top 76%", once: true },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-parallax-media]").forEach((element) => {
-        gsap.fromTo(
-          element,
-          { scale: 1.08, yPercent: -5 },
-          {
-            scale: 1,
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: element,
-              scrub: 1.2,
-              start: "top bottom",
-              end: "bottom top",
+      const ctx = gsap.context(() => {
+        gsap.utils.toArray<HTMLElement>("[data-text-reveal]").forEach((element) => {
+          gsap.fromTo(
+            element,
+            { yPercent: 12, opacity: 0 },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.85,
+              ease: "power3.out",
+              scrollTrigger: { trigger: element, start: "top 84%", once: true },
             },
-          },
-        );
-      });
+          );
+        });
 
-      ScrollTrigger.matchMedia({
-        "(min-width: 900px)": () => {
-          const rail = document.querySelector<HTMLElement>(".premium-project-rail");
-          const section = document.querySelector<HTMLElement>(".premium-projects");
-          if (!rail || !section) return undefined;
-
-          const distance = () => Math.max(0, rail.scrollWidth - window.innerWidth + 96);
-          const tween = gsap.to(rail, {
-            x: () => -distance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              scrub: 1.1,
-              start: "top 65%",
-              end: () => `+=${distance()}`,
-              invalidateOnRefresh: true,
+        gsap.utils.toArray<HTMLElement>("[data-stagger-reveal]").forEach((scope) => {
+          gsap.fromTo(
+            scope.children,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.055,
+              ease: "power3.out",
+              scrollTrigger: { trigger: scope, start: "top 82%", once: true },
             },
-          });
-
-          return () => tween.kill();
-        },
+          );
+        });
       });
-    });
+
+      cleanup = () => ctx.revert();
+      ScrollTrigger.refresh();
+    }, 120);
 
     return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
       document.documentElement.classList.remove("has-smooth-scroll");
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      ctx.revert();
-      lenis.destroy();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
+      cleanup?.();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

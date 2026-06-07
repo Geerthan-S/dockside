@@ -43,32 +43,38 @@ model User {
 }
 
 model Project {
-  id             String        @id @default(cuid())
-  title          String
-  slug           String        @unique
-  clientName     String
-  clientLogo     String?
-  featuredImage  String
-  gallery        String[]      @default([])
-  location       String
-  scopeOfWork    String
-  timeline       String
-  projectValue   String
-  status         ProjectStatus @default(IN_PROGRESS)
-  servicesUsed   String[]      @default([])
-  industry       String
-  summary        String
-  body           String
-  seoTitle       String?
-  seoDescription String?
-  published      Boolean       @default(true)
-  featured       Boolean       @default(false)
-  completedAt    DateTime?
-  createdAt      DateTime      @default(now())
-  updatedAt      DateTime      @updatedAt
-  authorId       String?
-  author         User?         @relation("ProjectAuthor", fields: [authorId], references: [id])
-  testimonial    Testimonial?
+  id              String        @id @default(cuid())
+  title           String
+  slug            String        @unique
+  clientName      String
+  clientType      String?
+  clientLogo      String?
+  featuredImage   String
+  gallery         String[]      @default([])
+  location        String
+  scopeOfWork     String
+  timeline        String
+  projectValue    String
+  yearsAssociated String?
+  projectCount    String?
+  contractValue   String?
+  status          ProjectStatus @default(IN_PROGRESS)
+  servicesUsed    String[]      @default([])
+  industry        String
+  summary         String
+  clientOverview  String?
+  keyAchievements String[]      @default([])
+  body            String
+  seoTitle        String?
+  seoDescription  String?
+  published       Boolean       @default(true)
+  featured        Boolean       @default(false)
+  completedAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  authorId        String?
+  author          User?         @relation("ProjectAuthor", fields: [authorId], references: [id])
+  testimonial     Testimonial?
 
   @@index([published, featured, updatedAt])
   @@index([status, updatedAt])

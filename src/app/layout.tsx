@@ -1,8 +1,9 @@
+import "./globals.css";
+import "./screenshot-home.css";
 import type { Metadata } from "next";
 import { Bebas_Neue, DM_Mono, Sora } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { CustomCursor } from "@/components/ui/cursor";
-import "./globals.css";
+import { LuxuryScroll } from "@/components/motion/LuxuryScroll";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -82,7 +83,7 @@ export default function RootLayout({
       className={`${bebasNeue.variable} ${dmMono.variable} ${sora.variable} dark h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <CustomCursor />
+        <LuxuryScroll />
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>

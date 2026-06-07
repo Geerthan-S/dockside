@@ -9,11 +9,13 @@ export const metadata = { title: "Edit Project" };
 
 export default async function EditProjectPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams?: Promise<{ error?: string; database?: string }>;
 }) {
   await requireAdmin();
-  const { id } = await params;
+  const [{ id }, flags] = await Promise.all([params, searchParams]);
   const project = canUseDatabase()
     ? await getPrisma().project.findUnique({ where: { id }, include: { testimonial: true } })
     : seedProjects.find((item) => item.id === id);
@@ -24,10 +26,19 @@ export default async function EditProjectPage({
     <div>
       <h1 className="text-3xl font-semibold">Edit Project</h1>
       <p className="mt-2 text-muted-foreground">Update scope, status, gallery, SEO and publishing controls.</p>
+      {flags?.error ? (
+        <p className="mt-5 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+          {flags.error}
+        </p>
+      ) : null}
+      {flags?.database ? (
+        <p className="mt-5 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+          Configure DATABASE_URL and run Prisma migrations to enable writes.
+        </p>
+      ) : null}
       <div className="mt-8">
         <ProjectForm action={updateProject.bind(null, id)} project={project} />
       </div>
     </div>
   );
 }
-

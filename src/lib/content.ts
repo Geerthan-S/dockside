@@ -5,6 +5,7 @@ export type ProjectView = {
   title: string;
   slug: string;
   clientName: string;
+  clientType?: string | null;
   clientLogo?: string | null;
   featuredImage: string;
   gallery: string[];
@@ -12,10 +13,15 @@ export type ProjectView = {
   scopeOfWork: string;
   timeline: string;
   projectValue: string;
+  yearsAssociated?: string | null;
+  projectCount?: string | null;
+  contractValue?: string | null;
   status: ProjectStatus;
   servicesUsed: string[];
   industry: string;
   summary: string;
+  clientOverview?: string | null;
+  keyAchievements?: string[];
   body: string;
   seoTitle?: string | null;
   seoDescription?: string | null;
@@ -85,8 +91,6 @@ export const industrialImages = {
     "/hero-image/services.png",
   projectsHero:
     "/hero-image/projects.png",
-  testimonialsHero:
-    "/hero-image/testimonials.png",
   careersHero:
     "/hero-image/careers.png",
   warehouseDusk:
@@ -101,6 +105,38 @@ export const industrialImages = {
     "https://images.pexels.com/photos/1599791/pexels-photo-1599791.jpeg?auto=compress&cs=tinysrgb&w=1800",
   residential:
     "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1800",
+};
+
+export const homeReferenceImages = {
+  hero: "/home-reference/hero-steel-frame-cranes.jpg",
+  about: "/home-reference/about-site-supervision.jpg",
+  industries: {
+    manufacturing: "/home-reference/industry-manufacturing.jpg",
+    warehousing: "/home-reference/industry-warehousing.jpg",
+    logistics: "/home-reference/industry-logistics.jpg",
+    commercial: "/home-reference/industry-commercial.jpg",
+    utilities: "/home-reference/industry-utilities-substation.jpg",
+    industrialParks: "/home-reference/industry-industrial-parks.jpg",
+    infrastructure: "/home-reference/industry-infrastructure.jpg",
+    institutional: "/home-reference/industry-institutional-campus.jpg",
+  },
+  projects: {
+    whirlpool: "/home-reference/project-whirlpool-facility.jpg",
+    lodha: "/home-reference/project-lodha-industrial-park.jpg",
+    adani: "/home-reference/project-adani-logistics.jpg",
+    chennaiOne: "/home-reference/project-chennai-one-sez.jpg",
+  },
+};
+
+export const projectReferenceImages = {
+  whirlpool: homeReferenceImages.projects.whirlpool,
+  lodha: homeReferenceImages.projects.lodha,
+  adani: homeReferenceImages.projects.adani,
+  chennaiOne: homeReferenceImages.projects.chennaiOne,
+  stateHighway: homeReferenceImages.industries.infrastructure,
+  manufacturingPlant: homeReferenceImages.industries.manufacturing,
+  governmentCollege: homeReferenceImages.industries.institutional,
+  waterSupply: homeReferenceImages.industries.utilities,
 };
 
 export type ServiceCategory = {
@@ -346,6 +382,39 @@ export const technicalCapabilities = [
   "Traffic Safety Systems",
 ];
 
+export const technicalCapabilityCards = [
+  {
+    title: "Roads & Highways",
+    meta: "Infrastructure",
+    text: "Formation, strengthening, renewal, culvert interfaces and site access corridors for public and industrial movement.",
+  },
+  {
+    title: "Storm Water Drainage",
+    meta: "Civil utilities",
+    text: "Drainage channels, culverts and water-management works that protect long-term asset performance.",
+  },
+  {
+    title: "HT/LT Electrical Works",
+    meta: "Utility coordination",
+    text: "Electrical utility interfaces coordinated with civil works, safety access and operating requirements.",
+  },
+  {
+    title: "Fire Hydrant Systems",
+    meta: "Safety infrastructure",
+    text: "Pipeline interfaces and industrial safety infrastructure delivered with inspection and testing support.",
+  },
+  {
+    title: "Land Grading & Site Development",
+    meta: "Large-format preparation",
+    text: "Earthwork, grading, survey-led preparation and common area development for logistics and commercial campuses.",
+  },
+  {
+    title: "RCC & Structural Works",
+    meta: "Core construction",
+    text: "RCC, structural coordination and industrial facility works supported by QA checks and handover documentation.",
+  },
+];
+
 export const services = serviceCategories.map((service) => service.title);
 
 export const industries = [
@@ -359,11 +428,169 @@ export const industries = [
   "Institutional infrastructure",
 ];
 
+export const industryCards = [
+  {
+    title: "Industrial Manufacturing",
+    text: "Production-support buildings, utility interfaces, active-facility upgrades and repeat industrial civil works.",
+  },
+  {
+    title: "Commercial Development",
+    text: "Campus development, business infrastructure, shell works and operating-ready commercial environments.",
+  },
+  {
+    title: "Logistics Parks",
+    text: "Large-format grading, roads, drainage, warehouses and industrial movement infrastructure.",
+  },
+  {
+    title: "Government Infrastructure",
+    text: "Public works, roads, drainage, safety interfaces and accountable delivery for civic assets.",
+  },
+  {
+    title: "Residential Development",
+    text: "Homes, villas, residential developments and renovation-led scopes managed with professional controls.",
+  },
+  {
+    title: "Institutional Projects",
+    text: "Educational, healthcare and civic-use environments that require durable planning and controlled execution.",
+  },
+];
+
+export const certificationCertificates = [
+  {
+    code: "ISO 9001:2015",
+    title: "Quality Management System",
+    certificateNo: "QT-56856/1025",
+    image: "/certificates/iso-9001-quality-management-system.jpg",
+  },
+  {
+    code: "ISO 14001:2015",
+    title: "Environmental Management System",
+    certificateNo: "ET-56857/1025",
+    image: "/certificates/iso-14001-environmental-management-system.jpg",
+  },
+  {
+    code: "ISO 45001:2018",
+    title: "Occupational Health & Safety Management System",
+    certificateNo: "HT-56858/1025",
+    image: "/certificates/iso-45001-occupational-health-and-safety-management-system.jpg",
+  },
+];
+
 export const certifications = [
-  "ISO 9001:2015 Quality Management System - Certificate QT-56856/1025",
-  "ISO 14001:2015 Environmental Management System - Certificate ET-56857/1025",
-  "ISO 45001:2018 Occupational Health & Safety Management System - Certificate HT-56858/1025",
-  "Scope includes roads, buildings, interior designing, project management consultancy, plumbing, piping, electrification, GIS mapping, survey, fabrication, earth moving, structural and piling engineering works.",
+  ...certificationCertificates,
+  {
+    code: "Scope",
+    title:
+      "Roads, buildings, interior designing, project management consultancy, plumbing, piping, electrification, GIS mapping, survey, fabrication, earth moving, structural and piling engineering works.",
+  },
+];
+
+export const companyMilestones = [
+  {
+    title: "Foundation and systems",
+    meta: "Growth journey",
+    text: "Built around engineering leadership, site supervision and accountable project coordination.",
+  },
+  {
+    title: "Repeat industrial execution",
+    meta: "Whirlpool program",
+    text: "20+ repeat works completed across warehouse, lab, utility, mezzanine, civil, electrical and interior scopes.",
+  },
+  {
+    title: "Large-format infrastructure",
+    meta: "Lodha Industrial Park",
+    text: "₹5000+ Lakhs (₹50+ Crores) earthwork, grading, site development and common area development program.",
+  },
+  {
+    title: "Multi-sector project proof",
+    meta: "Current scale",
+    text: "Active and completed work across logistics, commercial campus development, industrial utilities and public infrastructure.",
+  },
+];
+
+export const leadershipProfiles = [
+  {
+    title: "Ms. Kalaimakalle Alice",
+    meta: "Managing Director",
+    text:
+      "Leads company direction, client value creation and operational quality with a focus on disciplined growth.",
+    items: ["Enterprise governance", "Quality culture", "Client relationships"],
+  },
+  {
+    title: "Ms. Viviya Reddy",
+    meta: "Director - Technical",
+    text:
+      "Civil engineering professional focused on project execution, design coordination and technical delivery control.",
+    items: ["Project execution", "Design coordination", "Engineering management"],
+  },
+  {
+    title: "Mr. Sravan Reddy",
+    meta: "Director - Projects",
+    text:
+      "Construction professional focused on execution strategy, project management, cost optimization and delivery timelines.",
+    items: ["Project management", "Industrial infrastructure", "Cost control"],
+  },
+  {
+    title: "Mr. R. Senthamizhselvan",
+    meta: "Director - Engineering & Strategy",
+    text:
+      "Structural engineering and infrastructure development professional guiding technical decisions and strategic project growth.",
+    items: ["Engineering strategy", "Structural works", "Quality control"],
+  },
+];
+
+export const employeeBenefits = [
+  {
+    title: "Training Programs",
+    text: "Site orientation, safety practices, documentation discipline and construction-method learning.",
+  },
+  {
+    title: "Career Growth Path",
+    text: "Clear movement from site execution support into planning, QA, safety and project responsibility.",
+  },
+  {
+    title: "Site Learning Opportunities",
+    text: "Exposure to industrial facilities, logistics infrastructure, commercial campuses and public works.",
+  },
+  {
+    title: "Engineering Development Programs",
+    text: "Mentoring around drawings, quantities, method statements, inspections and handover records.",
+  },
+];
+
+export const careerOpenings = [
+  {
+    title: "Project Manager - Industrial Civil",
+    meta: "Full-time",
+    text: "Lead civil packages, site teams, client coordination, progress reporting and handover discipline.",
+    items: ["Industrial civil execution", "Team leadership", "Client reporting"],
+  },
+  {
+    title: "Planning Engineer",
+    meta: "Full-time",
+    text: "Build schedules, track milestones, coordinate quantities and support project-control reporting.",
+    items: ["Scheduling", "Quantity tracking", "Progress dashboards"],
+  },
+  {
+    title: "Safety Officer",
+    meta: "Full-time",
+    text: "Support toolbox talks, PPE compliance, risk controls, site audits and safety documentation.",
+    items: ["ISO 45001 awareness", "Site audits", "Risk controls"],
+  },
+  {
+    title: "QA/QC Engineer",
+    meta: "Full-time",
+    text: "Manage inspection checkpoints, material documentation, work records and quality closeout.",
+    items: ["Inspection plans", "Material records", "Quality control"],
+  },
+];
+
+export const applicationTimeline = [
+  { title: "Apply", text: "Submit your role interest, experience and contact details." },
+  { title: "Review", text: "The relevant project or engineering team reviews fit and availability." },
+  { title: "Interview", text: "Shortlisted applicants discuss site exposure, technical capability and role expectations." },
+  { title: "Selection", text: "Selected candidates receive role, location and joining alignment." },
+  { title: "Onboarding", text: "New joiners begin with safety orientation, systems briefing and site induction." },
 ];
 
 export const seedClients: ClientView[] = [
@@ -438,9 +665,9 @@ export const faqs = [
       "Yes. Dockside is positioned for industrial, commercial and public-sector construction, including civil works, utilities, site development, RCC, structural works, drainage and facility upgrades.",
   },
   {
-    question: "Can admins update website content without developers?",
+    question: "How is project communication handled?",
     answer:
-      "Yes. The admin panel supports project CRUD, clients, testimonials, insights, SEO and editable page content for the public site.",
+      "Each serious enquiry is routed to the appropriate engineering, commercial or project delivery team so scope, budget, site context and schedule can be reviewed with accountability.",
   },
   {
     question: "Which ISO systems does Dockside operate under?",
@@ -461,13 +688,13 @@ export const seedProjects: ProjectView[] = [
     slug: "whirlpool-industrial-works-program",
     clientName: "Whirlpool of India Ltd",
     clientLogo: null,
-    featuredImage: industrialImages.warehouseDusk,
-    gallery: [industrialImages.warehouseDusk, industrialImages.structure, industrialImages.site],
+    featuredImage: projectReferenceImages.whirlpool,
+    gallery: [projectReferenceImages.whirlpool, homeReferenceImages.industries.warehousing, industrialImages.site],
     location: "Puducherry",
     scopeOfWork:
       "Warehouse and packaging lab construction, reliability lab renovation, fire hydrant pipeline work, mezzanine floor construction, civil, electrical and interior works.",
     timeline: "20+ works completed in the last 5 years",
-    projectValue: "INR 400+ Lakhs",
+    projectValue: "₹400+ Lakhs",
     status: "COMPLETED",
     servicesUsed: ["Industrial Construction", "Renovation Services", "Interior Solutions", "Fire Hydrant Systems"],
     industry: "Industrial manufacturing",
@@ -493,13 +720,13 @@ export const seedProjects: ProjectView[] = [
     slug: "lodha-industrial-park-chennai",
     clientName: "Lodha Industrial Park",
     clientLogo: null,
-    featuredImage: industrialImages.logisticsAerial,
-    gallery: [industrialImages.logisticsAerial, industrialImages.crane, industrialImages.foundation],
+    featuredImage: projectReferenceImages.lodha,
+    gallery: [projectReferenceImages.lodha, homeReferenceImages.industries.industrialParks, industrialImages.foundation],
     location: "Eichoor, Chennai",
     scopeOfWork:
       "Earthwork, land grading, material supply, site development and common area development works.",
     timeline: "Program delivery",
-    projectValue: "INR 50+ Crores",
+    projectValue: "₹5000+ Lakhs (₹50+ Crores)",
     status: "COMPLETED",
     servicesUsed: ["Industrial Construction", "Land Grading", "Site Development", "Utility Development"],
     industry: "Logistics parks",
@@ -525,13 +752,13 @@ export const seedProjects: ProjectView[] = [
     slug: "adani-logistics-civil-structural-works",
     clientName: "Adani Logistics Limited",
     clientLogo: null,
-    featuredImage: industrialImages.steelExecution,
-    gallery: [industrialImages.steelExecution, industrialImages.site, industrialImages.crane],
+    featuredImage: projectReferenceImages.adani,
+    gallery: [projectReferenceImages.adani, homeReferenceImages.industries.logistics, industrialImages.crane],
     location: "Malur, Karnataka",
     scopeOfWork:
       "Miscellaneous civil works, RCC works, drainage and structural works.",
     timeline: "Ongoing",
-    projectValue: "INR 10 Crores",
+    projectValue: "₹10 Crores",
     status: "IN_PROGRESS",
     servicesUsed: ["Industrial Construction", "RCC Structures", "Storm Water Drainage", "Structural Works"],
     industry: "Logistics",
@@ -551,13 +778,13 @@ export const seedProjects: ProjectView[] = [
     slug: "chennai-one-it-sez-land-development",
     clientName: "Chennai One IT SEZ",
     clientLogo: null,
-    featuredImage: industrialImages.industrialCampus,
-    gallery: [industrialImages.industrialCampus, industrialImages.site, industrialImages.structure],
+    featuredImage: projectReferenceImages.chennaiOne,
+    gallery: [projectReferenceImages.chennaiOne, homeReferenceImages.industries.commercial, industrialImages.structure],
     location: "Mandra City Project, Chennai",
     scopeOfWork:
       "Large-scale land development, soil filling, site preparation, DGPS and survey works.",
     timeline: "Ongoing",
-    projectValue: "INR 300+ Crores overall project value",
+    projectValue: "₹300+ Crores (Overall Project Value)",
     status: "IN_PROGRESS",
     servicesUsed: ["Commercial Construction", "Site Development", "Land Grading", "Survey works"],
     industry: "Commercial campus",

@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: ProjectView }) {
         <p>{project.summary}</p>
         <footer>
           <span>{project.location}</span>
-          <span>{project.projectValue}</span>
+          <span>{project.contractValue ?? project.projectValue}</span>
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </footer>
       </div>

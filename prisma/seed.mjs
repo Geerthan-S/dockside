@@ -22,6 +22,16 @@ const industrialImages = {
     "https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1800",
 };
 
+const projectImages = {
+  whirlpool: "/home-reference/project-whirlpool-facility.jpg",
+  lodha: "/home-reference/project-lodha-industrial-park.jpg",
+  adani: "/home-reference/project-adani-logistics.jpg",
+  chennaiOne: "/home-reference/project-chennai-one-sez.jpg",
+  stateHighway: "/home-reference/industry-infrastructure.jpg",
+  manufacturingPlant: "/home-reference/industry-manufacturing.jpg",
+  waterSupply: "/home-reference/industry-utilities.jpg",
+};
+
 const seedClients = [
   {
     id: "client-1",
@@ -92,8 +102,8 @@ const seedProjects = [
     slug: "whirlpool-industrial-works-program",
     clientName: "Whirlpool of India Ltd",
     clientLogo: null,
-    featuredImage: industrialImages.warehouseDusk,
-    gallery: [industrialImages.warehouseDusk, industrialImages.structure, industrialImages.site],
+    featuredImage: projectImages.whirlpool,
+    gallery: [projectImages.whirlpool, projectImages.manufacturingPlant, projectImages.waterSupply],
     location: "Puducherry",
     scopeOfWork:
       "Warehouse and packaging lab construction, reliability lab renovation, fire hydrant pipeline work, mezzanine floor construction, civil, electrical and interior works.",
@@ -126,8 +136,8 @@ const seedProjects = [
     slug: "lodha-industrial-park-chennai",
     clientName: "Lodha Industrial Park",
     clientLogo: null,
-    featuredImage: industrialImages.logisticsAerial,
-    gallery: [industrialImages.logisticsAerial, industrialImages.crane, industrialImages.site],
+    featuredImage: projectImages.lodha,
+    gallery: [projectImages.lodha, projectImages.stateHighway, projectImages.manufacturingPlant],
     location: "Eichoor, Chennai",
     scopeOfWork:
       "Earthwork, land grading, material supply, site development and common area development works.",
@@ -160,8 +170,8 @@ const seedProjects = [
     slug: "adani-logistics-civil-structural-works",
     clientName: "Adani Logistics Limited",
     clientLogo: null,
-    featuredImage: industrialImages.steelExecution,
-    gallery: [industrialImages.steelExecution, industrialImages.site, industrialImages.crane],
+    featuredImage: projectImages.adani,
+    gallery: [projectImages.adani, projectImages.waterSupply, projectImages.stateHighway],
     location: "Malur, Karnataka",
     scopeOfWork: "Miscellaneous civil works, RCC works, drainage and structural works.",
     timeline: "Ongoing",
@@ -185,8 +195,8 @@ const seedProjects = [
     slug: "chennai-one-it-sez-land-development",
     clientName: "Chennai One IT SEZ",
     clientLogo: null,
-    featuredImage: industrialImages.industrialCampus,
-    gallery: [industrialImages.industrialCampus, industrialImages.site, industrialImages.structure],
+    featuredImage: projectImages.chennaiOne,
+    gallery: [projectImages.chennaiOne, projectImages.stateHighway, projectImages.manufacturingPlant],
     location: "Mandra City Project, Chennai",
     scopeOfWork:
       "Large-scale land development, soil filling, site preparation, DGPS and survey works.",

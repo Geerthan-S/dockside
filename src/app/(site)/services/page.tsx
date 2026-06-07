@@ -1,22 +1,7 @@
-import { PageHero } from "@/components/page-hero";
-import { SiteContentSections } from "@/components/site-content-sections";
-import { industrialImages } from "@/lib/content";
-import { getSitePage } from "@/lib/repositories";
+import { CmsMarketingPage } from "@/components/cms-marketing-page";
 
 export const metadata = { title: "Services" };
 
-export default async function ServicesPage() {
-  const page = await getSitePage("services");
-
-  return (
-    <>
-      <PageHero
-        eyebrow="Services"
-        title={page?.heroTitle ?? "Core construction services from site planning to handover."}
-        description={page?.heroDescription ?? "Residential, commercial, industrial, renovation and interior solutions backed by infrastructure capabilities."}
-        image={page?.heroImage ?? industrialImages.servicesHero}
-      />
-      <SiteContentSections sections={page?.sections ?? []} />
-    </>
-  );
+export default function ServicesPage() {
+  return <CmsMarketingPage slug="services" eyebrow="Our Services" ctaLabel="Discuss Your Project" ctaHref="/get-quote" />;
 }

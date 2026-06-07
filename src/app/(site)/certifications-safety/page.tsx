@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/page-hero";
-import { certifications, industrialImages } from "@/lib/content";
+import { certificationCertificates, industrialImages } from "@/lib/content";
+import Image from "next/image";
 
 export const metadata = { title: "Certifications & Safety" };
 
@@ -30,13 +31,23 @@ export default function SafetyPage() {
           ))}
         </div>
         <div className="grid gap-5">
-          {certifications.map((certification) => (
-            <div key={certification} className="flex gap-5 rounded-lg border border-white/10 bg-card/45 p-6">
-              <span className="mt-1 shrink-0 font-mono text-primary">[ ISO ]</span>
+          {certificationCertificates.map((certificate) => (
+            <div key={certificate.code} className="certification-document-card">
+              <div className="certification-document-card__image">
+                <Image
+                  src={certificate.image}
+                  alt={`${certificate.code} ${certificate.title} certificate`}
+                  fill
+                  sizes="(min-width: 1024px) 260px, 92vw"
+                />
+              </div>
               <div>
-                <h2 className="text-xl font-semibold">{certification}</h2>
+                <span className="font-mono text-primary">[ ISO ]</span>
+                <h2 className="mt-2 text-xl font-semibold">
+                  {certificate.code} {certificate.title}
+                </h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Supported by documented inspections, method statements, toolbox talks and management reviews.
+                  Certificate {certificate.certificateNo}. Supported by documented inspections, method statements, toolbox talks and management reviews.
                 </p>
               </div>
             </div>

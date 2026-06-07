@@ -1,11 +1,13 @@
-import { CTA } from "@/components/sections/CTA";
 import { Hero } from "@/components/sections/Hero";
+import { CTA } from "@/components/sections/CTA";
 import { ProcessTimeline } from "@/components/sections/ProcessTimeline";
 import { Projects } from "@/components/sections/Projects";
 import { Services } from "@/components/sections/Services";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { TrustSystems } from "@/components/sections/TrustSystems";
+import { WhyDockside } from "@/components/sections/WhyDockside";
+import { TrustedByStrip } from "@/components/enterprise-proof";
 import { SiteContentSections } from "@/components/site-content-sections";
+import { homeReferenceImages } from "@/lib/content";
 import { getFeaturedProjects, getSitePage } from "@/lib/repositories";
 
 export default async function HomePage() {
@@ -13,32 +15,52 @@ export default async function HomePage() {
     getFeaturedProjects(),
     getSitePage("home"),
   ]);
-  const sections = page?.sections ?? [];
+  const sections = (page?.sections ?? []).map((section) =>
+    section.id === "company-introduction"
+      ? {
+          ...section,
+          body:
+            "Dockside Constructions helps owners move from scope to handover with disciplined planning, documented systems and accountable site execution.",
+          media: homeReferenceImages.about,
+          items: [
+            { title: "Engineering-led planning" },
+            { title: "ISO-certified processes" },
+            { title: "Dedicated project controls" },
+            { title: "On-time delivery culture" },
+            { title: "Experienced site teams" },
+          ],
+        }
+      : section,
+  );
   const pick = (...ids: string[]) => sections.filter((section) => ids.includes(section.id));
-  const ctaSection = sections.find((section) => section.id === "get-a-quote-cta");
 
   return (
     <>
       <Hero
-        title={page?.heroTitle}
-        description={page?.heroDescription}
-        primaryLabel="View project proof"
+        eyebrow="INDUSTRIAL • COMMERCIAL • INFRASTRUCTURE"
+        title="BUILDING INDUSTRIAL &|INFRASTRUCTURE PROJECTS|THAT LAST FOR|GENERATIONS."
+        description="Delivering industrial facilities, commercial developments, utilities, logistics parks and infrastructure projects through engineering excellence and disciplined execution."
+        primaryLabel="VIEW PROJECTS"
         primaryHref="/projects"
+        secondaryLabel="GET A QUOTE"
+        secondaryHref="/get-quote"
       />
       <TrustSystems />
+      <TrustedByStrip />
       <SiteContentSections sections={pick("company-introduction")} />
       <Services />
       <Projects projects={projects} />
-      <SiteContentSections sections={pick("why-choose-us")} />
+      <WhyDockside />
       <ProcessTimeline />
-      <Testimonials projects={projects} />
-      <SiteContentSections sections={pick("faqs")} />
       <CTA
-        eyebrow={ctaSection?.label}
-        title={ctaSection?.heading}
-        label={ctaSection?.cta?.label}
-        href={ctaSection?.cta?.href}
-        image={ctaSection?.media}
+        eyebrow="Start your project"
+        title="Ready To Build With Confidence?"
+        description="Partner with Dockside Constructions for engineering-led execution, disciplined safety standards, and reliable project delivery."
+        label="Get A Quote"
+        href="/get-quote"
+        secondaryLabel="View Projects"
+        secondaryHref="/projects"
+        image={homeReferenceImages.hero}
       />
     </>
   );

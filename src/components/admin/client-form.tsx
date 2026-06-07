@@ -17,9 +17,9 @@ export function ClientForm({
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Client name" name="name" defaultValue={client?.name} required />
         <Field label="Slug" name="slug" defaultValue={client?.slug} />
-        <Field label="Logo URL" name="logoUrl" defaultValue={client?.logoUrl ?? ""} />
+        <Field label="Logo URL" name="logoUrl" defaultValue={client?.logoUrl ?? ""} placeholder="https://... or /client-logos/logo.svg" />
         <Field label="Industry" name="industry" defaultValue={client?.industry ?? ""} />
-        <Field label="Website" name="website" defaultValue={client?.website ?? ""} />
+        <Field label="Website" name="website" defaultValue={client?.website ?? ""} placeholder="https://example.com" />
       </div>
       <div className="grid gap-2">
         <Label htmlFor="testimonial">Client note / testimonial</Label>
