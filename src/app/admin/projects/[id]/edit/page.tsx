@@ -24,8 +24,10 @@ export default async function EditProjectPage({
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold">Edit Project</h1>
-      <p className="mt-2 text-muted-foreground">Update scope, status, gallery, SEO and publishing controls.</p>
+      <div className="admin-page-title">
+        <h1>Edit Project</h1>
+        <p className="mt-2 text-muted-foreground">Update scope, status, gallery, SEO and publishing controls.</p>
+      </div>
       {flags?.error ? (
         <p className="mt-5 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
           {flags.error}

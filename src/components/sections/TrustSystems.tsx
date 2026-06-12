@@ -1,12 +1,12 @@
 "use client";
 
-import { Building2, HardHat, ShieldCheck, UsersRound, Workflow } from "lucide-react";
+import { Building2, Landmark, ShieldCheck, Workflow, Wrench } from "lucide-react";
 import { CountUp } from "@/components/ui/CountUp";
 
 const metrics = [
-  { icon: Building2, value: 65, suffix: "+", label: "Projects Delivered" },
-  { icon: HardHat, value: 12, suffix: "+", label: "Years Experience" },
-  { icon: UsersRound, value: 35, suffix: "+", label: "Clients Served" },
+  { icon: Building2, value: 65, suffix: "+", label: "Works Delivered" },
+  { icon: Wrench, value: 8, suffix: "", label: "Core Services" },
+  { icon: Landmark, value: 10, suffix: "", label: "Key References" },
   { icon: ShieldCheck, value: 3, suffix: "", label: "ISO Certifications" },
 ];
 

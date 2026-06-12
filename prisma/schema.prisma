@@ -21,13 +21,6 @@ enum ProjectStatus {
   ON_HOLD
 }
 
-enum QuoteStatus {
-  NEW
-  REVIEWING
-  WON
-  LOST
-}
-
 model User {
   id           String    @id @default(cuid())
   name         String
@@ -37,7 +30,6 @@ model User {
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
   projects     Project[] @relation("ProjectAuthor")
-  posts        Post[]    @relation("PostAuthor")
 
   @@index([role])
 }
@@ -97,26 +89,6 @@ model Testimonial {
   @@index([published, updatedAt])
 }
 
-model Post {
-  id             String   @id @default(cuid())
-  title          String
-  slug           String   @unique
-  excerpt        String
-  coverImage     String
-  category       String
-  body           String
-  seoTitle       String?
-  seoDescription String?
-  published      Boolean  @default(true)
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  authorId       String?
-  author         User?    @relation("PostAuthor", fields: [authorId], references: [id])
-
-  @@index([published, updatedAt])
-  @@index([category])
-}
-
 model MediaAsset {
   id           String   @id @default(cuid())
   publicId     String
@@ -168,24 +140,6 @@ model SitePage {
   updatedAt       DateTime @updatedAt
 
   @@index([published, slug])
-}
-
-model QuoteRequest {
-  id            String      @id @default(cuid())
-  name          String
-  email         String
-  phone         String
-  company       String?
-  service       String
-  budget        String?
-  message       String
-  documentLinks String[]    @default([])
-  status        QuoteStatus @default(NEW)
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-
-  @@index([status, createdAt])
-  @@index([email])
 }
 
 model ContactMessage {

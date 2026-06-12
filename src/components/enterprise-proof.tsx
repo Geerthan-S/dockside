@@ -1,14 +1,36 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Award, Building2, Factory, HardHat, Landmark, ShieldCheck, UsersRound } from "lucide-react";
+import { ArrowRight, Award, Building2, Factory, HardHat, Landmark, ShieldCheck, Wrench } from "lucide-react";
 import { CountUp } from "@/components/ui/CountUp";
+import { ClientLogoMarquee } from "@/components/client-logo-marquee";
 
-export const trustedClients = [
+type TrustedClient = {
+  name: string;
+  logo?: string;
+  sublabel?: string;
+  showLabel?: boolean;
+};
+
+export const trustedClients: TrustedClient[] = [
   {
     name: "WHIRLPOOL",
     logo: "/client-logos/whirlpool.svg",
+  },
+  {
+    name: "PWD",
+    logo: "/client-logos/pwd-puducherry.png",
+    sublabel: "Public Works Department",
+  },
+  {
+    name: "DRDA",
+    logo: "/client-logos/tnrd.gif",
+    sublabel: "District Rural Development Agency",
+  },
+  {
+    name: "TAHDCO",
+    logo: "/client-logos/tahdco.png",
+    sublabel: "Tamil Nadu Development Corporation",
   },
   {
     name: "LODHA",
@@ -19,20 +41,20 @@ export const trustedClients = [
     logo: "/client-logos/adani.svg",
   },
   {
-    name: "TAHDCO",
-    sublabel: "Tamil Nadu Development Corporation",
-  },
-  {
-    name: "PWD",
-    sublabel: "Public Works Department",
-  },
-  {
-    name: "DRDA",
-    sublabel: "District Rural Development Agency",
+    name: "CHENNAI ONE",
+    logo: "/client-logos/chennai-one.jpg",
   },
   {
     name: "ANABOND",
-    logo: "/client-logos/anabond.jpg",
+    logo: "/client-logos/anabond.svg",
+  },
+  {
+    name: "AKSHAYA PATRA",
+    logo: "/client-logos/akshaya-patra.png",
+  },
+  {
+    name: "GODREJ CONSUMER PRODUCTS",
+    logo: "/client-logos/godrej-consumer-products.jpg",
   },
 ];
 
@@ -55,9 +77,9 @@ export const certificationBadges = [
 ];
 
 export const enterpriseMetrics = [
-  { label: "Years Experience", value: 12, suffix: "+", icon: Building2 },
-  { label: "Clients Served", value: 35, suffix: "+", icon: UsersRound },
-  { label: "Projects Delivered", value: 65, suffix: "+", icon: HardHat },
+  { label: "Works Delivered", value: 65, suffix: "+", icon: Building2 },
+  { label: "Core Service Lines", value: 8, suffix: "", icon: Wrench },
+  { label: "Key Client References", value: 10, suffix: "", icon: HardHat },
   { label: "Industrial Works", value: 20, suffix: "+", icon: Factory },
   { label: "ISO Certifications", value: 3, suffix: "", icon: ShieldCheck },
 ];
@@ -81,29 +103,17 @@ export const departmentContacts = [
 ];
 
 export function TrustedByStrip() {
+  const clients = trustedClients.map((client) => ({
+    name: client.name,
+    slug: client.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    logoUrl: client.logo,
+    industry: client.sublabel,
+  }));
+
   return (
     <section className="trusted-by-strip" aria-label="Trusted by">
       <h2 data-text-reveal>TRUSTED BY INDUSTRIAL, COMMERCIAL AND PUBLIC SECTOR ORGANIZATIONS.</h2>
-      <div data-stagger-reveal>
-        {trustedClients.slice(0, 6).map((client) => (
-          <strong className="trusted-client-logo" key={client.name}>
-            {client.logo ? (
-              <Image
-                src={client.logo}
-                alt={`${client.name} logo`}
-                width={220}
-                height={96}
-                sizes="(min-width: 1200px) 13vw, (min-width: 700px) 25vw, 45vw"
-              />
-            ) : (
-              <>
-                <span>{client.name}</span>
-                <em>{client.sublabel}</em>
-              </>
-            )}
-          </strong>
-        ))}
-      </div>
+      <ClientLogoMarquee clients={clients} />
     </section>
   );
 }

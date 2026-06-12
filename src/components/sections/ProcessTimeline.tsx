@@ -1,284 +1,200 @@
 "use client";
 
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { motion, type Variants, useReducedMotion } from "framer-motion";
 import {
-  CalendarClock,
+  ArrowRight,
+  CheckCircle2,
   ClipboardCheck,
+  DraftingCompass,
   Handshake,
-  HardHat,
   ShieldCheck,
+  TowerControl,
 } from "lucide-react";
 
 const steps = [
   {
-    phase: "01",
-    title: "Project Review",
-    text: "Scope, drawings, site conditions and delivery risks are reviewed with the client before commitment.",
+    number: "01",
+    title: "PROJECT REVIEW",
+    description:
+      "Scope, drawings, site conditions and delivery risks are reviewed with the client before commitment.",
+    badge: "Scope Validation",
     icon: ClipboardCheck,
-    meta: "Scope validation",
   },
   {
-    phase: "02",
-    title: "Engineering Planning",
-    text: "Engineering sequence, procurement windows, manpower plans and milestones are locked before execution.",
-    icon: CalendarClock,
-    meta: "Controls locked",
+    number: "02",
+    title: "ENGINEERING PLANNING",
+    description:
+      "Engineering sequence, procurement windows, manpower plans and milestones are locked before execution.",
+    badge: "Controls Locked",
+    icon: DraftingCompass,
   },
   {
-    phase: "03",
-    title: "Site Execution",
-    text: "Disciplined site management, coordination, reporting and safety controls keep work fronts moving.",
-    icon: HardHat,
-    meta: "Work fronts active",
+    number: "03",
+    title: "SITE EXECUTION",
+    description:
+      "Disciplined site management, coordination, reporting and safety controls keep work fronts moving.",
+    badge: "Work Fronts Active",
+    icon: TowerControl,
+    featured: true,
   },
   {
-    phase: "04",
-    title: "Quality Control",
-    text: "Inspections, compliance checks and documentation protect long-term project performance.",
+    number: "04",
+    title: "QUALITY CONTROL",
+    description:
+      "Inspections, compliance checks and documentation protect long-term project performance.",
+    badge: "QA Gates Cleared",
     icon: ShieldCheck,
-    meta: "QA gates cleared",
   },
   {
-    phase: "05",
-    title: "Final Handover",
-    text: "Snag review, closure documentation and handover are managed with clear completion accountability.",
+    number: "05",
+    title: "FINAL HANDOVER",
+    description:
+      "Snag review, closure documentation and handover are managed with clear completion accountability.",
+    badge: "Closure Complete",
     icon: Handshake,
-    meta: "Closure complete",
   },
 ];
 
+const checklist = [
+  "Documentation Complete",
+  "Client Approval Complete",
+  "Asset Handover Complete",
+  "Project Closed",
+];
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (delay: number = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay, duration: 0.62, ease: "easeOut" },
+  }),
+};
+
 export function ProcessTimeline() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const activeIndexRef = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeStep = steps[activeIndex];
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    let cancelled = false;
-    let mediaContext:
-      | {
-          add: (query: string, callback: () => void | (() => void)) => void;
-          revert: () => void;
-        }
-      | undefined;
-    let gsapContext: { revert: () => void } | undefined;
-
-    const init = async () => {
-      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled || !sectionRef.current) return;
-
-      gsap.registerPlugin(ScrollTrigger);
-
-      gsapContext = gsap.context(() => {
-        const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-process-step]"));
-        const track = section.querySelector<HTMLElement>("[data-process-track]");
-        const strip = section.querySelector<HTMLElement>("[data-process-strip]");
-        const pin = section.querySelector<HTMLElement>("[data-process-pin]");
-        if (!cards.length || !track || !strip || !pin) return;
-
-        const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-        const setVisualState = (progress: number, forcedIndex?: number) => {
-          if (cancelled) return;
-
-          const safeProgress = clamp(progress);
-          const active =
-            typeof forcedIndex === "number"
-              ? Math.min(cards.length - 1, Math.max(0, forcedIndex))
-              : Math.min(cards.length - 1, Math.max(0, Math.round(safeProgress * (cards.length - 1))));
-
-          section.style.setProperty("--timeline-progress", safeProgress.toFixed(4));
-          section.style.setProperty("--active-step", String(active + 1));
-
-          cards.forEach((card, index) => {
-            const threshold = cards.length > 1 ? index / (cards.length - 1) : 1;
-            const stepProgress = clamp((safeProgress - threshold + 0.18) / 0.36);
-            card.dataset.state =
-              index < active ? "complete" : index === active ? "active" : "upcoming";
-            card.style.setProperty("--step-progress", stepProgress.toFixed(3));
-          });
-
-          if (activeIndexRef.current !== active) {
-            activeIndexRef.current = active;
-            setActiveIndex(active);
-          }
-        };
-
-        setVisualState(0, 0);
-        mediaContext = gsap.matchMedia();
-
-        mediaContext.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-          const horizontalDistance = () => Math.max(0, strip.scrollWidth - track.clientWidth);
-          const progressProxy = { value: 0 };
-
-          const horizontalTween = gsap.to(progressProxy, {
-            value: 1,
-            ease: "none",
-            onUpdate: () => {
-              const progress = progressProxy.value;
-              section.style.setProperty(
-                "--timeline-shift",
-                `${-(horizontalDistance() * progress).toFixed(2)}px`,
-              );
-              setVisualState(progress);
-            },
-            scrollTrigger: {
-              trigger: section,
-              pin,
-              start: "top top+=88",
-              end: () => `+=${Math.max(horizontalDistance(), window.innerHeight * 1.35)}`,
-              scrub: 0.65,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              onRefresh: () => {
-                section.style.setProperty(
-                  "--timeline-shift",
-                  `${-(horizontalDistance() * progressProxy.value).toFixed(2)}px`,
-                );
-              },
-            },
-          });
-
-          gsap.fromTo(
-            cards,
-            { y: 34, opacity: 0.28, scale: 0.96 },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.75,
-              stagger: 0.08,
-              ease: "power3.out",
-              onComplete: () => gsap.set(cards, { clearProps: "transform" }),
-              scrollTrigger: { trigger: section, start: "top 74%", once: true },
-            },
-          );
-
-          ScrollTrigger.refresh();
-
-          return () => {
-            horizontalTween.scrollTrigger?.kill();
-            horizontalTween.kill();
-            section.style.setProperty("--timeline-shift", "0px");
-            gsap.set(strip, { clearProps: "transform" });
-            setVisualState(0, 0);
-          };
-        });
-
-        mediaContext.add("(max-width: 1023px), (prefers-reduced-motion: reduce)", () => {
-          section.style.setProperty("--timeline-shift", "0px");
-          gsap.set(strip, { clearProps: "transform" });
-
-          const cardTriggers = cards.map((card, index) =>
-            ScrollTrigger.create({
-              trigger: card,
-              start: "top 62%",
-              end: "bottom 38%",
-              onEnter: () => setVisualState(index / Math.max(1, cards.length - 1), index),
-              onEnterBack: () => setVisualState(index / Math.max(1, cards.length - 1), index),
-            }),
-          );
-
-          gsap.fromTo(
-            cards,
-            { y: 24, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.6,
-              stagger: 0.075,
-              ease: "power3.out",
-              onComplete: () => gsap.set(cards, { clearProps: "transform" }),
-              scrollTrigger: { trigger: section, start: "top 80%", once: true },
-            },
-          );
-
-          return () => {
-            cardTriggers.forEach((trigger) => trigger.kill());
-            gsap.set(strip, { clearProps: "transform,opacity" });
-          };
-        });
-
-        ScrollTrigger.refresh();
-      }, section);
-    };
-
-    init();
-
-    return () => {
-      cancelled = true;
-      mediaContext?.revert();
-      gsapContext?.revert();
-    };
-  }, []);
+  const reduceMotion = useReducedMotion();
+  const initial = reduceMotion ? false : "hidden";
 
   return (
     <section
-      className="luxury-timeline"
+      className="process-timeline-v2"
       id="process"
-      ref={sectionRef}
-      style={{ "--timeline-progress": 0, "--active-step": 1 } as CSSProperties}
+      aria-labelledby="process-timeline-title"
     >
-      <div className="luxury-timeline__pin" data-process-pin>
-        <div className="luxury-timeline__sticky">
-          <span className="process-kicker">Project delivery process</span>
-          <h2 data-text-reveal>How We Deliver Complex Projects.</h2>
+      <div className="process-timeline-v2__inner">
+        <motion.div
+          className="process-timeline-v2__header"
+          initial={initial}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.35 }}
+          variants={reveal}
+        >
+          <span>PROJECT DELIVERY PROCESS</span>
+          <h2 id="process-timeline-title">
+            HOW WE DELIVER <strong>COMPLEX PROJECTS.</strong>
+          </h2>
           <p>
             Every project follows a disciplined engineering workflow from
             planning to handover.
           </p>
-          <div className="luxury-timeline__meter" aria-label="Project delivery process progress">
-            <span>{activeStep.phase}</span>
-            <i aria-hidden="true" />
-            <span>05</span>
-          </div>
-          <div className="process-current-step" aria-live="polite">
-            <span>Current stage</span>
-            <strong>{activeStep.phase}</strong>
-            <p>{activeStep.title}</p>
-          </div>
-        </div>
+        </motion.div>
 
-        <div className="luxury-timeline__track" data-process-track>
-          <div className="luxury-timeline__rail" aria-hidden="true">
-            <span />
-          </div>
-          <div className="luxury-timeline__steps" data-process-strip>
+        <div className="process-timeline-v2__stage">
+          <motion.div
+            className="process-timeline-v2__progress"
+            aria-hidden="true"
+            initial={reduceMotion ? false : { scaleX: 0 }}
+            whileInView={reduceMotion ? undefined : { scaleX: 1 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ delay: 0.32, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+          />
+
+          <div className="process-timeline-v2__cards">
             {steps.map((step, index) => {
               const Icon = step.icon;
               return (
-                <article
-                  data-process-step
-                  data-state={index === 0 ? "active" : "upcoming"}
-                  key={step.phase}
-                  style={{ "--step-progress": index === 0 ? 1 : 0 } as CSSProperties}
+                <motion.div
+                  className="process-timeline-v2__card-shell"
+                  key={step.number}
+                  custom={0.12 + index * 0.11}
+                  initial={initial}
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.24 }}
+                  variants={reveal}
                 >
-                  <div className="process-step-milestone" aria-hidden="true">
-                    <span>{step.phase}</span>
-                  </div>
-                  <div className="process-step-icon">
-                    <Icon aria-hidden="true" />
-                  </div>
-                  <div className="process-step-visual" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <span className="process-step-number">{step.phase}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                  <small>{step.meta}</small>
-                </article>
+                  <article
+                    className={`process-timeline-v2__card${
+                      step.featured ? " is-featured" : ""
+                    }`}
+                  >
+                    <motion.span
+                      className="process-timeline-v2__number"
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.62 }}
+                      whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.45 }}
+                      transition={{
+                        delay: 0.18 + index * 0.1,
+                        duration: 0.42,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      {step.number}
+                    </motion.span>
+                    <div className="process-timeline-v2__icon" aria-hidden="true">
+                      <Icon strokeWidth={1.65} />
+                    </div>
+                    <h3>{step.title}</h3>
+                    <i aria-hidden="true" />
+                    <p>{step.description}</p>
+                    <span className="process-timeline-v2__badge">
+                      <CheckCircle2 aria-hidden="true" />
+                      {step.badge}
+                    </span>
+                  </article>
+
+                  {index < steps.length - 1 ? (
+                    <motion.span
+                      className="process-timeline-v2__connector"
+                      aria-hidden="true"
+                      initial={reduceMotion ? false : { opacity: 0, scale: 0.72 }}
+                      whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+                      viewport={{ once: true, amount: 0.5 }}
+                      transition={{
+                        delay: 0.42 + index * 0.1,
+                        duration: 0.4,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <ArrowRight />
+                    </motion.span>
+                  ) : null}
+                </motion.div>
               );
             })}
           </div>
         </div>
+
+        <motion.div
+          className="process-timeline-v2__summary"
+          initial={initial}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={reveal}
+          custom={0.74}
+        >
+          <div>
+            <span>Current Stage</span>
+            <strong>05 FINAL HANDOVER</strong>
+          </div>
+          <ul aria-label="Final handover checklist">
+            {checklist.map((item) => (
+              <li key={item}>
+                <CheckCircle2 aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
     </section>
   );

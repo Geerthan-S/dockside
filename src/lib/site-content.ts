@@ -8,7 +8,6 @@ import {
   careerOpenings,
   certificationCertificates,
   leadershipProfiles,
-  seedProjects,
   serviceCategories,
   technicalCapabilityCards,
 } from "@/lib/content";
@@ -70,14 +69,10 @@ export type EditableSitePage = {
   published: boolean;
 };
 
-export function serviceDetailPageSlug(serviceSlug: string) {
-  return `service-${serviceSlug}`;
-}
-
 const serviceSectionItems = serviceCategories.map((service) => ({
   title: service.title,
-  text: service.description,
-  href: `/services/${service.slug}`,
+  text: service.shortDescription,
+  href: "/services",
   image: service.image,
   meta: "Service line",
   items: [
@@ -114,6 +109,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
           { title: "Dedicated project controls" },
           { title: "On-time delivery culture" },
           { title: "Experienced site teams" },
+          { title: "Transparent reporting" },
         ],
       },
       {
@@ -121,7 +117,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
         label: "Core Services Overview",
         heading: "OUR CORE CAPABILITIES",
         body:
-          "Industrial, commercial, residential, renovation and interior scopes supported by broader technical infrastructure capability.",
+          "Civil construction, roads, railway siding support, electrical works, industrial projects, project management, drainage and road safety systems.",
         layout: "grid",
         items: serviceSectionItems,
       },
@@ -162,7 +158,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
           "Connect with Dockside's engineering and project delivery teams.",
         layout: "cta",
         media: industrialImages.crane,
-        cta: { label: "GET A QUOTE", href: "/get-quote" },
+        cta: { label: "GET A QUOTE", href: "/contact" },
       },
     ],
   },
@@ -183,9 +179,9 @@ const defaultTopLevelPages: EditableSitePage[] = [
         heading: "At a glance",
         layout: "metrics",
         items: [
-          { title: "12+", text: "Years Experience" },
-          { title: "35+", text: "Clients Served" },
-          { title: "65+", text: "Projects Delivered" },
+          { title: "65+", text: "Works Delivered" },
+          { title: "8", text: "Core Service Lines" },
+          { title: "10", text: "Key References" },
           { title: "20+", text: "Industrial Works" },
           { title: "3", text: "ISO Certifications" },
         ],
@@ -268,11 +264,11 @@ const defaultTopLevelPages: EditableSitePage[] = [
         layout: "project-exposure",
         cta: { label: "View project portfolio", href: "/projects" },
         items: [
-          { title: "Whirlpool India", meta: "20+ Projects", text: "₹400+ Lakhs" },
-          { title: "PWD & DRDA", meta: "15+ Projects", text: "₹400+ Lakhs" },
-          { title: "Lodha Industrial Park", meta: "₹5000+ Lakhs (₹50+ Crores)" },
-          { title: "Adani Logistics", meta: "₹10 Crores" },
-          { title: "Chennai One IT SEZ", meta: "₹300+ Crores Overall Project Value" },
+          { title: "Whirlpool India", meta: "20+ Works", text: "INR 400+ Lakhs" },
+          { title: "PWD & DRDA", meta: "15+ Works", text: "INR 400+ Lakhs" },
+          { title: "Lodha Industrial Park", meta: "INR 5000+ Lakhs (INR 50+ Crores)" },
+          { title: "Adani Logistics", meta: "INR 10 Crores" },
+          { title: "Chennai One IT SEZ", meta: "INR 300+ Crores Overall Project Value" },
         ],
       },
       {
@@ -307,7 +303,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
           "Connect directly with Dockside's engineering and project delivery teams.",
         layout: "final-cta",
         media: industrialImages.crane,
-        cta: { label: "Get a quote", href: "/get-quote" },
+        cta: { label: "Get a quote", href: "/contact" },
         ctaSecondary: { label: "View projects", href: "/projects" },
       },
     ],
@@ -316,10 +312,10 @@ const defaultTopLevelPages: EditableSitePage[] = [
     slug: "services",
     title: "Services",
     description:
-      "Core services and technical capabilities for residential, commercial, industrial, renovation and interior work.",
-    heroTitle: "Core Construction Services From Planning To Handover",
+      "Core services for civil construction, roads, railway works, electrical works, industrial projects, project management, drainage and road safety systems.",
+    heroTitle: "Core Construction And Infrastructure Services From Planning To Handover",
     heroDescription:
-      "Residential, commercial, industrial, renovation and interior solutions backed by technical capabilities in roads, utilities, RCC, structural works, drainage and site development.",
+      "Civil construction, BT and CC roads, railway siding infrastructure, HT/LT electrical works, industrial projects, project management, water infrastructure, drainage and traffic safety systems.",
     heroImage: industrialImages.servicesHero,
     published: true,
     sections: [
@@ -328,16 +324,16 @@ const defaultTopLevelPages: EditableSitePage[] = [
         label: "Service Selection",
         heading: "Choose the service line that matches your project context.",
         body:
-          "Each service page includes an overview, process, benefits, gallery and FAQs so visitors can understand the scope before contacting Dockside.",
+          "Each service page explains scope, deliverables, execution process, owner benefits and common questions so visitors can understand exactly where Dockside can support their project.",
         layout: "grid",
         items: serviceSectionItems,
       },
       {
         id: "technical-capabilities",
         label: "Additional Technical Capabilities",
-        heading: "Capability cards connected to service delivery.",
+        heading: "Specialized capabilities connected to service delivery.",
         body:
-          "These supporting capabilities turn service pages from a menu into a technical capability statement for corporate buyers.",
+          "These supporting cards summarize the technical execution areas that often sit inside larger civil, infrastructure and industrial scopes.",
         layout: "grid",
         items: technicalCapabilityCards,
       },
@@ -347,7 +343,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
     slug: "projects",
     title: "Projects",
     description:
-      "Portfolio overview, project categories, gallery, case studies and client success stories.",
+      "Portfolio overview and client success stories.",
     heroTitle: "Project Proof Across Industrial, Commercial And Infrastructure Work",
     heroDescription:
       "Selected programs for Whirlpool, Lodha Industrial Park, Adani Logistics, Chennai One IT SEZ and public infrastructure clients.",
@@ -362,20 +358,6 @@ const defaultTopLevelPages: EditableSitePage[] = [
           "The project library highlights execution across active facilities, logistics assets, commercial campus development, public works and civil infrastructure.",
         layout: "split",
         media: projectReferenceImages.lodha,
-      },
-      {
-        id: "project-categories",
-        label: "Project Categories",
-        heading: "Projects organized for buyers who scan by sector and scope.",
-        layout: "grid",
-        items: [
-          { title: "Residential Projects", text: "Homes, villas, developments and renovation-led residential scopes." },
-          { title: "Commercial Projects", text: "Campuses, offices, business infrastructure and mixed-use environments." },
-          { title: "Industrial Projects", text: "Warehouses, factories, utilities, RCC, logistics and facility works." },
-          { title: "Project Gallery", text: "Visual proof from land development, structure, utility and site work." },
-          { title: "Project Case Studies", text: "Deeper context on scope, value, timeline and execution outcomes." },
-          { title: "Client Success Stories", text: "Repeat work and client-side delivery confidence across sectors." },
-        ],
       },
     ],
   },
@@ -454,7 +436,7 @@ const defaultTopLevelPages: EditableSitePage[] = [
       "Contact form, phone number, email, office location, maps, social links and WhatsApp.",
     heroTitle: "Speak With Dockside About Your Next Project",
     heroDescription:
-      "Connect with DCPL for residential, commercial, industrial, renovation, interior, infrastructure and project management inquiries.",
+      "Connect with DCPL for civil construction, roads, railway works, electrical works, industrial projects, project management, drainage and road safety inquiries.",
     heroImage: industrialImages.hero,
     published: true,
     sections: [
@@ -488,113 +470,34 @@ const defaultTopLevelPages: EditableSitePage[] = [
     ],
   },
   {
-    slug: "get-quote",
-    title: "Get a Quote",
+    slug: "clients",
+    title: "Clients",
     description:
-      "Project information form, service selection, budget range, site location, document links and request submission.",
-    heroTitle: "Convert Your Scope Into An Execution-Ready Project Discussion",
+      "Client proof and sector experience for Dockside Constructions across industrial, public sector, logistics, commercial and institutional environments.",
+    heroTitle: "CLIENTS WHO TRUST|DISCIPLINED|CONSTRUCTION DELIVERY.",
     heroDescription:
-      "Share service needs, budget range, site location, project details and supporting document links so Dockside can respond with the right technical and commercial next step.",
-    heroImage: industrialImages.structure,
+      "A focused view of organizations and sectors supported by Dockside's civil, infrastructure, industrial and project delivery teams.",
+    heroImage: projectReferenceImages.whirlpool,
     published: true,
     sections: [
       {
-        id: "quote-form-sections",
-        label: "Get a Quote",
-        heading: "The inquiry form captures the details needed for a serious first response.",
+        id: "client-proof",
+        label: "Client Proof",
+        heading: "Trusted by industrial leaders, public-sector teams and infrastructure owners.",
+        body:
+          "Dockside's client base spans industrial manufacturing, logistics parks, public works, commercial campuses and institutional infrastructure.",
         layout: "grid",
         items: [
-          { title: "Project Information Form", text: "Name, company, contact details and project brief." },
-          { title: "Service Selection", text: "Residential, commercial, industrial, renovation or interior scope." },
-          { title: "Budget Range", text: "Indicative commercial range for routing and feasibility review." },
-          { title: "Site Location", text: "City, state and site context for planning conversation." },
-          { title: "Upload Documents", text: "Supporting document links, drawings or tender references." },
-          { title: "Request Submission", text: "A stored request in the backend for admin follow-up." },
+          { title: "Industrial manufacturing", text: "Repeat facility works, utility interfaces and production-support buildings." },
+          { title: "Public infrastructure", text: "Roads, drainage, civic works and accountable delivery for public-sector environments." },
+          { title: "Logistics and commercial campuses", text: "Large-format site development, civil works and operating-ready project support." },
         ],
       },
     ],
   },
 ];
 
-const defaultServicePages: EditableSitePage[] = serviceCategories.map((service) => ({
-  slug: serviceDetailPageSlug(service.slug),
-  title: service.title,
-  description: service.description,
-  heroTitle: service.title,
-  heroDescription: service.description,
-  heroImage: service.image,
-  published: true,
-  sections: [
-    {
-      id: "overview",
-      label: "Overview",
-      heading: service.title,
-      body: service.overview,
-      layout: "split",
-      media: service.image,
-      items: service.deliverables.map((item) => ({ title: item })),
-    },
-    {
-      id: "scope-benefits-deliverables",
-      label: "Scope & Benefits",
-      heading: "What owners can expect from this service line.",
-      body: service.proof,
-      layout: "grid",
-      items: [
-        { title: "Key benefits", items: service.benefits },
-        { title: "Typical project scope", items: service.deliverables },
-        {
-          title: "Related project examples",
-          items: seedProjects
-            .filter((project) =>
-              project.servicesUsed.some((entry) =>
-                entry.toLowerCase().includes(service.title.split(" ")[0].toLowerCase()),
-              ),
-            )
-            .slice(0, 3)
-            .map((project) => project.title),
-        },
-      ],
-    },
-    {
-      id: "process",
-      label: "Process",
-      heading: `How Dockside manages ${service.title.toLowerCase()}.`,
-      layout: "timeline",
-      items: service.process.map((step, index) => ({
-        title: `Step ${index + 1}`,
-        text: step,
-      })),
-    },
-    {
-      id: "benefits",
-      label: "Benefits",
-      heading: "Benefits for owners and project teams.",
-      body: service.proof,
-      layout: "grid",
-      items: service.benefits.map((benefit) => ({ title: benefit })),
-    },
-    {
-      id: "gallery",
-      label: "Gallery",
-      heading: `${service.title} gallery`,
-      layout: "gallery",
-      items: service.gallery.map((image, index) => ({
-        title: `${service.title} visual ${index + 1}`,
-        image,
-      })),
-    },
-    {
-      id: "faqs",
-      label: "FAQs",
-      heading: `Questions about ${service.title.toLowerCase()}.`,
-      layout: "faq",
-      faqs: service.faqs,
-    },
-  ],
-}));
-
-export const defaultSitePages = [...defaultTopLevelPages, ...defaultServicePages];
+export const defaultSitePages = defaultTopLevelPages;
 
 export const sitePageRouteBySlug = new Map<string, string>([
   ["home", "/"],
@@ -602,12 +505,8 @@ export const sitePageRouteBySlug = new Map<string, string>([
   ["services", "/services"],
   ["projects", "/projects"],
   ["careers", "/careers"],
+  ["clients", "/clients"],
   ["contact", "/contact"],
-  ["get-quote", "/get-quote"],
-  ...serviceCategories.map((service) => [
-    serviceDetailPageSlug(service.slug),
-    `/services/${service.slug}`,
-  ] as const),
 ]);
 
 export function getDefaultSitePage(slug: string) {

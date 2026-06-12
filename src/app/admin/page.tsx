@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Activity, ArrowRight, FileCog, Inbox, Users, Wrench, type LucideIcon } from "lucide-react";
+import { Activity, ArrowRight, FileCog, Users, Wrench, type LucideIcon } from "lucide-react";
 import { getAdminMetrics } from "@/lib/repositories";
 import { requireAdmin } from "@/lib/admin";
 
@@ -13,7 +13,6 @@ export default async function AdminPage() {
     ["Projects", metrics.projects, Wrench],
     ["Site Pages", metrics.sitePages, FileCog],
     ["Clients", metrics.clients, Users],
-    ["Quote Requests", metrics.quoteRequests, Inbox],
   ];
 
   const controls = [
@@ -74,7 +73,7 @@ export default async function AdminPage() {
               <Link
                 key={control.href}
                 href={control.href}
-                className="group rounded-[18px] border border-white/10 bg-black/25 p-5 transition hover:-translate-y-1 hover:border-primary/45 hover:bg-primary/5"
+                className="admin-control-card group"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="rounded-md border border-primary/25 bg-primary/10 p-2 text-primary">

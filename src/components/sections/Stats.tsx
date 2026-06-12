@@ -3,7 +3,7 @@ import { BadgeCheck, Building2, Clock3, Factory } from "lucide-react";
 
 const stats = [
   { icon: Factory, number: <CountUp end={65} suffix="+" />, label: "Executed works", descriptor: "Repeat projects across industrial, logistics and public-sector scopes" },
-  { icon: Building2, number: <CountUp end={360} prefix="INR " suffix="Cr+" />, label: "Profiled value", descriptor: "Visible project portfolio and large development participation" },
+  { icon: Building2, number: <CountUp end={60} prefix="INR " suffix="Cr+" />, label: "Featured value", descriptor: "Profile-backed Lodha and Adani project values" },
   { icon: BadgeCheck, number: <CountUp end={3} suffix=" ISO" />, label: "Management systems", descriptor: "Quality, environment and occupational health governance" },
   { icon: Clock3, number: <CountUp end={0} text="24/7" />, label: "Site rhythm", descriptor: "Planning, supervision, documentation and handover discipline" },
 ];

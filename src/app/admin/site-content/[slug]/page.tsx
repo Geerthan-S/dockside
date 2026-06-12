@@ -62,7 +62,7 @@ export default async function AdminSiteContentEditPage({
         </p>
       ) : null}
 
-      <form action={updateSitePage.bind(null, page.slug)} className="mt-8 grid gap-6 rounded-lg border border-white/10 bg-card/45 p-6">
+      <form action={updateSitePage.bind(null, page.slug)} className="admin-form-shell mt-8 grid gap-6">
         <div className="grid gap-5 md:grid-cols-2">
           <div className="grid gap-2">
             <Label htmlFor="title">Admin page title</Label>

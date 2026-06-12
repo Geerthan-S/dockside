@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -17,6 +16,7 @@ import {
 import { seedClients } from "@/lib/content";
 import { canUseDatabase, getPrisma } from "@/lib/prisma";
 import { getClients } from "@/lib/repositories";
+import { ClientLogoMarquee } from "@/components/client-logo-marquee";
 
 export const metadata = { title: "Contact" };
 
@@ -157,12 +157,12 @@ export default async function ContactPage() {
             <input name="company" placeholder="Company Name" />
             <select name="projectType" defaultValue="" required>
               <option value="" disabled>Project Type / Service Required</option>
-              <option value="Industrial Construction">Industrial Construction</option>
-              <option value="Commercial Construction">Commercial Construction</option>
-              <option value="Infrastructure Development">Infrastructure Development</option>
-              <option value="Residential Development">Residential Development</option>
-              <option value="Institutional Projects">Institutional Projects</option>
-              <option value="Logistics & Warehousing">Logistics & Warehousing</option>
+              <option value="Civil Construction">Civil Construction</option>
+              <option value="Road & Highways">Road & Highways</option>
+              <option value="Railway Works">Railway Works</option>
+              <option value="Electrical Works">Electrical Works</option>
+              <option value="Industrial Projects">Industrial Projects</option>
+              <option value="Project Management">Project Management</option>
             </select>
             <textarea name="message" placeholder="Your Message *" rows={5} required />
           </div>
@@ -214,20 +214,7 @@ export default async function ContactPage() {
 
       <section className="shot-client-strip shot-client-strip--contact">
         <span>Trusted by industrial leaders & public sector organizations</span>
-        <div>
-          {clientRecords.map((client) => (
-            <strong key={client.name}>
-              {client.logoUrl ? (
-                <Image src={client.logoUrl} alt={`${client.name} logo`} width={210} height={82} loading="eager" />
-              ) : (
-                <>
-                  {client.name}
-                  {client.industry ? <em>{client.industry}</em> : null}
-                </>
-              )}
-            </strong>
-          ))}
-        </div>
+        <ClientLogoMarquee clients={clientRecords} />
       </section>
     </div>
   );

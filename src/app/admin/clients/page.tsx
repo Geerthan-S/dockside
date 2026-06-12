@@ -22,9 +22,9 @@ export default async function AdminClientsPage({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="admin-page-title flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold">Clients</h1>
+          <h1>Clients</h1>
           <p className="mt-2 text-muted-foreground">Edit client logos, industries, website links and testimonial notes.</p>
         </div>
         <Button asChild><Link href="/admin/clients/new"><Plus className="size-4" /> Add Client</Link></Button>
@@ -34,7 +34,7 @@ export default async function AdminClientsPage({
           Connect PostgreSQL and run migrations to persist client changes.
         </p>
       ) : null}
-      <div className="glass-panel mt-8 rounded-lg">
+      <div className="admin-table-shell">
         <Table>
           <TableHeader>
             <TableRow>
@@ -64,4 +64,3 @@ export default async function AdminClientsPage({
     </div>
   );
 }
-

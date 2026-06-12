@@ -13,7 +13,7 @@ export function ClientForm({
   client?: ClientView;
 }) {
   return (
-    <form action={action} className="glass-panel grid gap-5 rounded-lg p-6">
+    <form action={action} className="admin-form-shell grid gap-5">
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Client name" name="name" defaultValue={client?.name} required />
         <Field label="Slug" name="slug" defaultValue={client?.slug} />

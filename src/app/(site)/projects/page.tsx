@@ -6,17 +6,18 @@ import {
   BadgeCheck,
   Building2,
   CalendarClock,
-  Gauge,
   IndianRupee,
+  Landmark,
   MapPin,
   Ruler,
   ShieldCheck,
   Timer,
   TrendingUp,
-  UsersRound,
+  Wrench,
 } from "lucide-react";
 import { seedClients, seedProjects, type ProjectView } from "@/lib/content";
 import { getClients, getProjects, getSitePage } from "@/lib/repositories";
+import { ClientLogoMarquee } from "@/components/client-logo-marquee";
 
 export const metadata = {
   title: "Projects",
@@ -31,13 +32,14 @@ type ProofItem = {
 };
 
 const metrics = [
-  { value: "65+", label: "Projects Delivered", icon: Building2 },
-  { value: "12+", label: "Years Experience", icon: Gauge },
-  { value: "35+", label: "Clients Served", icon: UsersRound },
-  { value: "\u20B95000+ Cr", label: "Project Value Delivered", icon: TrendingUp },
+  { value: "65+", label: "Works Delivered", icon: Building2 },
+  { value: "INR 60+ Cr", label: "Featured Value", icon: TrendingUp },
+  { value: "8", label: "Core Services", icon: Wrench },
+  { value: "10", label: "Key References", icon: Landmark },
 ];
 
 const filters = ["All Projects", "Industrial", "Commercial", "Infrastructure", "Logistics", "Government", "Institutional"];
+const projectsHeroImage = "/hero/projects.jpg";
 
 const projectAreaBySlug: Record<string, string> = {
   "whirlpool-industrial-works-program": "250,000 Sq.ft",
@@ -53,7 +55,7 @@ const projectAreaBySlug: Record<string, string> = {
 const proofItems: ProofItem[] = [
   { title: "Engineering Led", text: "Technical expertise at every stage.", icon: BadgeCheck },
   { title: "On-Time Delivery", text: "Milestone driven execution.", icon: Timer },
-  { title: "Quality Assured", text: "Strict quality control processes.", icon: Gauge },
+  { title: "Quality Assured", text: "Strict quality control processes.", icon: BadgeCheck },
   { title: "Safety First", text: "Safety integrated across all sites.", icon: ShieldCheck },
 ];
 
@@ -73,7 +75,7 @@ export default async function ProjectsPage() {
     <div className="shot-page shot-page--projects">
       <section
         className="shot-subhero shot-subhero--projects"
-        style={page?.heroImage ? { backgroundImage: `url(${page.heroImage})` } : undefined}
+        style={{ backgroundImage: `url(${projectsHeroImage})` }}
       >
         <div className="shot-subhero__inner">
           <p className="shot-breadcrumb">Home <span>&gt;</span> Projects</p>
@@ -191,7 +193,7 @@ export default async function ProjectsPage() {
           <p>Connect directly with our team to discuss your project requirements.</p>
         </div>
         <div>
-          <Link href="/get-quote" className="shot-button shot-button--fill">
+          <Link href="/contact" className="shot-button shot-button--fill">
             Get a Quote <ArrowRight aria-hidden="true" />
           </Link>
           <Link href="/contact" className="shot-button shot-button--outline">
@@ -202,20 +204,7 @@ export default async function ProjectsPage() {
 
       <section className="shot-client-strip shot-client-strip--projects">
         <span>Trusted by industrial leaders & public sector organizations</span>
-        <div>
-          {clients.map((client) => (
-            <strong key={client.name}>
-              {client.logoUrl ? (
-                <Image src={client.logoUrl} alt={`${client.name} logo`} width={210} height={82} loading="eager" />
-              ) : (
-                <>
-                  {client.name}
-                  {client.industry ? <em>{client.industry}</em> : null}
-                </>
-              )}
-            </strong>
-          ))}
-        </div>
+        <ClientLogoMarquee clients={clients} />
       </section>
     </div>
   );

@@ -177,7 +177,7 @@ const seedProjects = [
     timeline: "Ongoing",
     projectValue: "INR 10 Crores",
     status: "IN_PROGRESS",
-    servicesUsed: ["Civil construction", "RCC works", "Drainage", "Structural works"],
+    servicesUsed: ["Civil construction", "RCC works", "Structural works"],
     industry: "Logistics",
     summary:
       "Ongoing civil, RCC, drainage and structural works for logistics infrastructure in Karnataka.",
@@ -213,45 +213,6 @@ const seedProjects = [
     seoDescription:
       "Land development, soil filling, DGPS and survey works by Dockside Constructions for Chennai One IT SEZ.",
     featured: true,
-    published: true,
-  },
-];
-
-const seedPosts = [
-  {
-    id: "post-1",
-    title: "How Execution Excellence Defines DCPL Projects",
-    slug: "execution-excellence-defines-dcpl-projects",
-    excerpt:
-      "Precision, planning and performance-driven processes are the operating principles behind every Dockside project.",
-    coverImage: industrialImages.crane,
-    category: "Company Values",
-    body:
-      "Execution defines reputation. Dockside Constructions Private Limited combines technical expertise, practical site planning, quality gates and transparent coordination to deliver construction outcomes with reliability and accountability.",
-    published: true,
-  },
-  {
-    id: "post-2",
-    title: "What Industrial Owners Should Expect From Civil Works",
-    slug: "industrial-owners-civil-works-expectations",
-    excerpt:
-      "Industrial civil work is not only structure. It includes utilities, drainage, safety, maintenance access and long-term durability.",
-    coverImage: industrialImages.site,
-    category: "Engineering",
-    body:
-      "Industrial facilities require coordinated civil works, electrical interfaces, fire hydrant lines, mezzanine floors, structural works, drainage and handover documentation. DCPL's profile reflects repeat industrial execution across Whirlpool, Anabond, Godrej and logistics-led clients.",
-    published: true,
-  },
-  {
-    id: "post-3",
-    title: "Building With Quality, Safety and Sustainability",
-    slug: "quality-safety-sustainability-construction",
-    excerpt:
-      "DCPL's ISO systems align quality management, environmental responsibility and occupational health and safety.",
-    coverImage: industrialImages.safety,
-    category: "Safety",
-    body:
-      "Dockside Constructions operates with ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 management systems. The company's mission emphasizes uncompromising quality, safety, efficiency, advanced construction practices and responsible infrastructure growth.",
     published: true,
   },
 ];
@@ -317,22 +278,10 @@ async function seedProjectsTable(authorId) {
   }
 }
 
-async function seedPostsTable(authorId) {
-  for (const post of seedPosts) {
-    const { id, data } = splitId(post);
-    await prisma.post.upsert({
-      where: { slug: post.slug },
-      update: { ...data, authorId },
-      create: { id, ...data, authorId },
-    });
-  }
-}
-
 async function main() {
   const admin = await seedAdmin();
   await seedClientsTable();
   await seedProjectsTable(admin.id);
-  await seedPostsTable(admin.id);
 
   console.log("Seeded Dockside backend data");
   console.log(`Seeded SUPER_ADMIN user: ${admin.email}`);

@@ -15,7 +15,8 @@ export function LuxuryScroll() {
 
     if (shouldUseNativeScroll) {
       document.documentElement.classList.remove("has-smooth-scroll");
-      return;
+      document.documentElement.classList.remove("has-scroll-reveal");
+      return undefined;
     }
 
     let cleanup: (() => void) | undefined;
@@ -28,7 +29,11 @@ export function LuxuryScroll() {
       if (cancelled) return;
 
       gsap.registerPlugin(ScrollTrigger);
-      document.documentElement.classList.add("has-smooth-scroll");
+      ScrollTrigger.config({
+        ignoreMobileResize: true,
+        autoRefreshEvents: "visibilitychange,DOMContentLoaded,load",
+      });
+      document.documentElement.classList.add("has-scroll-reveal");
 
       const ctx = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>("[data-text-reveal]").forEach((element) => {
@@ -69,6 +74,7 @@ export function LuxuryScroll() {
       cancelled = true;
       window.clearTimeout(timeout);
       document.documentElement.classList.remove("has-smooth-scroll");
+      document.documentElement.classList.remove("has-scroll-reveal");
       cleanup?.();
     };
   }, [pathname]);

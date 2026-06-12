@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  Mail,
+  MapPin,
+  Menu,
+  Phone,
+  X,
+} from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 
 const navItems = [
@@ -12,8 +19,9 @@ const navItems = [
   ["Services", "/services"],
   ["Projects", "/projects"],
   ["Careers", "/careers"],
+  ["Clients", "/clients"],
   ["Contact", "/contact"],
-];
+] as const;
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -53,31 +61,53 @@ export function SiteHeader() {
     return () => desktopQuery.removeEventListener("change", closeOnDesktop);
   }, []);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <header className={`industrial-nav ${scrolled ? "is-scrolled" : ""}`}>
-      <Logo />
-      <nav className="industrial-nav__links" aria-label="Main navigation">
-        {navItems.map(([label, href]) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
-          return (
-          <Link key={href} href={href} className={active ? "is-active" : ""}>
-            {label}
-          </Link>
-          );
-        })}
-        <Link href="/get-quote" className="industrial-quote">
-          Get a Quote
-          <ArrowRight className="size-3.5" aria-hidden="true" />
+      <div className="industrial-nav__utility" aria-label="Dockside contact details">
+        <a href="tel:+918825922737">
+          <Phone aria-hidden="true" />
+          +91 88259 22737
+        </a>
+        <a href="mailto:admin@docksideconstructions.com">
+          <Mail aria-hidden="true" />
+          admin@docksideconstructions.com
+        </a>
+        <Link href="/contact">
+          <MapPin aria-hidden="true" />
+          Villupuram, Tamil Nadu
         </Link>
-      </nav>
-      <button
-        className="industrial-menu"
-        type="button"
-        aria-label="Open menu"
-        onClick={() => setOpen(true)}
-      >
-        <Menu className="size-4" aria-hidden="true" />
-      </button>
+      </div>
+
+      <div className="industrial-nav__bar">
+        <Logo />
+        <nav className="industrial-nav__links" aria-label="Main navigation">
+          {navItems.map(([label, href]) => {
+            const active = isActive(href);
+
+            return (
+              <Link key={href} href={href} className={active ? "is-active" : ""}>
+                {label}
+              </Link>
+            );
+          })}
+          <Link href="/contact" className="industrial-quote">
+            Get Quote
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </nav>
+        <button
+          className="industrial-menu"
+          type="button"
+          aria-label="Open menu"
+          onClick={() => setOpen(true)}
+        >
+          <Menu className="size-4" aria-hidden="true" />
+        </button>
+      </div>
+
       <div className={`industrial-overlay ${open ? "is-open" : ""}`} aria-hidden={!open}>
         <button className="industrial-overlay__close" type="button" onClick={() => setOpen(false)}>
           <X className="size-5" aria-hidden="true" />
@@ -89,8 +119,8 @@ export function SiteHeader() {
               {label}
             </Link>
           ))}
-          <Link href="/get-quote" onClick={() => setOpen(false)}>
-            Get a Quote
+          <Link href="/contact" onClick={() => setOpen(false)}>
+            Get Quote
           </Link>
         </div>
       </div>

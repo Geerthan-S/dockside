@@ -28,6 +28,7 @@ export default async function HomePage() {
             { title: "Dedicated project controls" },
             { title: "On-time delivery culture" },
             { title: "Experienced site teams" },
+            { title: "Transparent reporting" },
           ],
         }
       : section,
@@ -43,7 +44,7 @@ export default async function HomePage() {
         primaryLabel="VIEW PROJECTS"
         primaryHref="/projects"
         secondaryLabel="GET A QUOTE"
-        secondaryHref="/get-quote"
+        secondaryHref="/contact"
       />
       <TrustSystems />
       <TrustedByStrip />
@@ -57,7 +58,7 @@ export default async function HomePage() {
         title="Ready To Build With Confidence?"
         description="Partner with Dockside Constructions for engineering-led execution, disciplined safety standards, and reliable project delivery."
         label="Get A Quote"
-        href="/get-quote"
+        href="/contact"
         secondaryLabel="View Projects"
         secondaryHref="/projects"
         image={homeReferenceImages.hero}

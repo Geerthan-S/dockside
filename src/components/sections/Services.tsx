@@ -1,85 +1,58 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   Building2,
+  ClipboardList,
+  Droplets,
   Factory,
-  GraduationCap,
-  Landmark,
-  Map,
-  Truck,
-  Warehouse,
+  HardHat,
+  TrainTrack,
+  TrafficCone,
   Zap,
 } from "lucide-react";
-import { homeReferenceImages } from "@/lib/content";
+import { serviceCategories } from "@/lib/content";
 
-const industriesServed = [
-  {
-    title: "Manufacturing",
-    icon: Factory,
-    image: homeReferenceImages.industries.manufacturing,
-  },
-  {
-    title: "Warehousing",
-    icon: Warehouse,
-    image: homeReferenceImages.industries.warehousing,
-  },
-  {
-    title: "Logistics",
-    icon: Truck,
-    image: homeReferenceImages.industries.logistics,
-  },
-  {
-    title: "Commercial Buildings",
-    icon: Building2,
-    image: homeReferenceImages.industries.commercial,
-  },
-  {
-    title: "Utilities",
-    icon: Zap,
-    image: homeReferenceImages.industries.utilities,
-  },
-  {
-    title: "Industrial Parks",
-    icon: Map,
-    image: homeReferenceImages.industries.industrialParks,
-  },
-  {
-    title: "Infrastructure",
-    icon: Landmark,
-    image: homeReferenceImages.industries.infrastructure,
-  },
-  {
-    title: "Institutional",
-    icon: GraduationCap,
-    image: homeReferenceImages.industries.institutional,
-  },
-];
+const serviceIcons = {
+  "civil-construction": Building2,
+  "road-highways": HardHat,
+  "railway-works": TrainTrack,
+  "electrical-works": Zap,
+  "industrial-projects": Factory,
+  "project-management": ClipboardList,
+  "water-infrastructure-drainage-works": Droplets,
+  "road-safety-traffic-management-systems": TrafficCone,
+} as const;
 
 export function Services() {
   return (
-    <section className="premium-services industries-served" id="industries">
+    <section className="premium-services industries-served" id="services">
       <div className="premium-services__header">
         <div className="premium-section-heading" data-stagger-reveal>
-          <span>Industries we serve</span>
-          <h2>INDUSTRIES WE SERVE</h2>
+          <span>Core services</span>
+          <h2>WHAT DOCKSIDE DELIVERS</h2>
         </div>
       </div>
       <div className="premium-services__grid industries-served__grid" data-stagger-reveal>
-        {industriesServed.map((industry) => {
-          const Icon = industry.icon;
+        {serviceCategories.map((service) => {
+          const Icon = serviceIcons[service.slug as keyof typeof serviceIcons] ?? Building2;
           return (
-            <article key={industry.title} className="premium-service-card industry-card hoverable">
+            <article key={service.slug} className="premium-service-card industry-card hoverable">
               <Image
-                src={industry.image}
+                src={service.image}
                 alt=""
                 fill
                 loading="eager"
-                sizes="(min-width: 1200px) 12vw, (min-width: 700px) 25vw, 92vw"
+                sizes="(min-width: 1200px) 24vw, (min-width: 700px) 48vw, 92vw"
               />
               <div className="industry-card__shade" />
-              <div className="industry-card__inner">
+              <Link
+                href="/services"
+                className="industry-card__inner"
+                aria-label={`View services including ${service.title}`}
+              >
                 <Icon className="size-6" aria-hidden="true" />
-                <h3>{industry.title}</h3>
-              </div>
+                <h3>{service.title}</h3>
+              </Link>
             </article>
           );
         })}

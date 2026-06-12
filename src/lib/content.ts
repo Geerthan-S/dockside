@@ -35,16 +35,6 @@ export type ProjectView = {
   } | null;
 };
 
-export type PostView = {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string;
-  coverImage: string;
-  category: string;
-  body: string;
-};
-
 export type ClientView = {
   id: string;
   name: string;
@@ -88,7 +78,7 @@ export const industrialImages = {
   aboutHero:
     "/hero-image/about.png",
   servicesHero:
-    "/hero-image/services.png",
+    "/services-reference/hd-services-hero.jpg",
   projectsHero:
     "/hero-image/projects.png",
   careersHero:
@@ -128,6 +118,24 @@ export const homeReferenceImages = {
   },
 };
 
+export const servicesReferenceImages = {
+  hero: "/services-reference/hd-services-hero.jpg",
+  civilConstruction: "/services-reference/hd-civil-construction.jpg",
+  civilStructure: "/services-reference/hd-civil-structure.jpg",
+  roadHighways: "/services-reference/hd-road-highways.jpg",
+  railwayWorks: "/services-reference/hd-railway-works-v2.jpg",
+  railwayBridge: "/services-reference/hd-railway-bridge.jpg",
+  electricalWorks: "/services-reference/hd-electrical-works.jpg",
+  electricalSubstation: "/services-reference/hd-electrical-substation.jpg",
+  industrialProjects: "/services-reference/hd-industrial-projects.jpg",
+  industrialWarehouse: "/services-reference/hd-industrial-warehouse.jpg",
+  projectManagement: "/services-reference/hd-project-management.jpg",
+  projectEngineers: "/services-reference/hd-project-engineers.jpg",
+  commercialSite: "/services-reference/hd-commercial-site.jpg",
+  waterInfrastructure: "/home-reference/industry-utilities.jpg",
+  roadSafetyTraffic: "/home-reference/industry-infrastructure.jpg",
+};
+
 export const projectReferenceImages = {
   whirlpool: homeReferenceImages.projects.whirlpool,
   lodha: homeReferenceImages.projects.lodha,
@@ -143,6 +151,7 @@ export type ServiceCategory = {
   title: string;
   slug: string;
   image: string;
+  shortDescription: string;
   description: string;
   overview: string;
   deliverables: string[];
@@ -155,263 +164,414 @@ export type ServiceCategory = {
 
 export const serviceCategories = [
   {
-    title: "Residential Construction",
-    slug: "residential-construction",
-    image: industrialImages.residential,
+    title: "Civil Construction",
+    slug: "civil-construction",
+    image: servicesReferenceImages.civilConstruction,
+    shortDescription: "Residential, commercial and industrial construction works.",
     description:
-      "Custom homes, villas, residential developments, structural construction, renovations and site development.",
+      "Residential, commercial and industrial civil works delivered with disciplined site execution, quality checks and clear handover documentation.",
     overview:
-      "Residential delivery is managed with the same engineering discipline Dockside applies to larger civil programs: verified drawings, dependable site supervision, material controls and clean handover documentation.",
+      "Civil construction is the backbone of Dockside's delivery capability. The team manages residential, commercial and industrial scopes through drawing review, site planning, material coordination, RCC and structural execution, masonry, finishing interfaces and systematic quality control.",
     deliverables: [
-      "Custom homes and villas",
-      "Residential developments",
-      "Structural construction",
-      "Renovation and site development",
+      "Residential building and structural works",
+      "Commercial and campus civil works",
+      "Industrial civil works, RCC and structural interfaces",
+      "Foundations, masonry, concrete, finishing and site development",
     ],
     process: [
-      "Site review, scope definition and budget alignment",
-      "Design coordination, approvals and construction planning",
-      "Foundation, structural and civil execution with QA checks",
-      "Finishes, services coordination and owner-ready handover",
+      "Review drawings, site constraints, BOQ and execution sequence",
+      "Plan manpower, materials, safety controls and milestone reporting",
+      "Execute foundation, RCC, masonry, structural and finishing interfaces",
+      "Close snags, submit quality records and hand over the completed scope",
     ],
     benefits: [
-      "Experienced engineering supervision",
-      "Clear cost and schedule visibility",
-      "Quality-led structural and finishing standards",
-      "Reliable closeout documentation",
+      "One civil partner for residential, commercial and industrial works",
+      "Experienced supervision across core site activities",
+      "Better coordination between structure, services and finishes",
+      "Documented execution for long-term asset reliability",
     ],
-    gallery: [industrialImages.residential, industrialImages.foundation, industrialImages.planning],
+    gallery: [
+      servicesReferenceImages.civilConstruction,
+      servicesReferenceImages.civilStructure,
+      servicesReferenceImages.commercialSite,
+    ],
     proof:
-      "Suited for residential clients who want professional controls, documented execution and a construction process that stays organized from site start to handover.",
+      "Suited for owners who need dependable civil execution across buildings, infrastructure interfaces and industrial facilities without losing control of quality, schedule or site coordination.",
     faqs: [
       {
-        question: "Can Dockside handle villas and custom homes?",
+        question: "What types of civil construction can Dockside handle?",
         answer:
-          "Yes. Dockside supports villas, custom homes, residential developments, structural construction, renovations and site development scopes.",
+          "Dockside supports residential, commercial and industrial civil works, including foundations, RCC, masonry, structural interfaces, site development and finishing coordination.",
       },
       {
-        question: "Can the team coordinate design and site execution?",
+        question: "Can civil works be coordinated with electrical, drainage and utility scopes?",
         answer:
-          "Yes. The team can work with drawings, consultants, approvals and site milestones so construction stays aligned with the approved scope.",
+          "Yes. Civil execution can be coordinated with electrical, water, drainage, road and industrial utility requirements so the final asset is practical to operate and maintain.",
       },
     ],
   },
   {
-    title: "Commercial Construction",
-    slug: "commercial-construction",
-    image: industrialImages.industrialCampus,
+    title: "Road & Highways",
+    slug: "road-highways",
+    image: servicesReferenceImages.roadHighways,
+    shortDescription: "Road construction and infrastructure development.",
     description:
-      "Office buildings, retail developments, commercial complexes, mixed-use developments and business infrastructure.",
+      "BT and CC roads, access roads, strengthening works and supporting infrastructure development for public, industrial and campus movement.",
     overview:
-      "Commercial projects need controlled sequencing, practical coordination and a clear path from shell works to operating-ready spaces. Dockside supports business infrastructure with disciplined planning and milestone governance.",
+      "Road and highway work requires durable preparation, accurate levels, drainage awareness and dependable surface execution. Dockside handles BT roads, CC roads, strengthening, renewal, internal access roads and infrastructure development connected to public works, logistics parks and industrial campuses.",
     deliverables: [
-      "Office and retail buildings",
-      "Commercial complexes",
-      "Mixed-use developments",
-      "Campus infrastructure support",
+      "BT road formation, renewal and strengthening",
+      "CC roads, access roads and internal campus roads",
+      "Shoulder works, culvert interfaces and road drainage support",
+      "Infrastructure development for public and industrial movement",
     ],
     process: [
-      "Commercial brief, usage study and constructability review",
-      "Quantity, procurement and milestone planning",
-      "Civil, structural and utility coordination",
-      "Inspection, snag closure and operational handover",
+      "Assess alignment, levels, subgrade condition and movement requirements",
+      "Plan earthwork, base layers, drainage interfaces and traffic-safe execution",
+      "Execute BT or CC pavement works with compaction and quality checks",
+      "Complete shoulders, markings, protection works and final inspection",
     ],
     benefits: [
-      "Reduced coordination friction across vendors",
-      "Execution aligned to business opening timelines",
-      "Professional reporting for owners and consultants",
-      "Durable civil and utility outcomes",
+      "Built for movement, durability and maintainability",
+      "Useful for public roads, industrial parks and site access networks",
+      "Drainage-aware execution reduces future pavement failures",
+      "Clear sequencing for live-site and public-interface conditions",
     ],
-    gallery: [industrialImages.industrialCampus, industrialImages.highRise, industrialImages.planning],
+    gallery: [
+      servicesReferenceImages.roadHighways,
+      servicesReferenceImages.civilStructure,
+      servicesReferenceImages.commercialSite,
+    ],
     proof:
-      "Relevant to commercial campuses such as Chennai One IT SEZ, where survey-led site development and large-format preparation require precision.",
+      "Relevant to PWD and DRDA-style scopes, industrial access roads, logistics parks and campus infrastructure where dependable pavement performance matters.",
     faqs: [
       {
-        question: "Can Dockside support commercial campus works?",
+        question: "Does Dockside handle both BT and CC road works?",
         answer:
-          "Yes. Dockside executes commercial campus development, site preparation, civil works and infrastructure support for business environments.",
+          "Yes. Dockside supports BT road work, CC road work, strengthening, renewal, access roads and related infrastructure development.",
       },
       {
-        question: "Do you work with consultants and owner-side project teams?",
+        question: "Can road works include drainage and culvert coordination?",
         answer:
-          "Yes. Dockside is structured to coordinate with consultants, client-side project teams, vendors and approval stakeholders.",
+          "Yes. Road works can be coordinated with culverts, storm water drains, shoulders, site levels and other civil infrastructure interfaces.",
       },
     ],
   },
   {
-    title: "Industrial Construction",
-    slug: "industrial-construction",
-    image: industrialImages.warehouse,
+    title: "Railway Works",
+    slug: "railway-works",
+    image: servicesReferenceImages.railwayWorks,
+    shortDescription: "Railway siding and supporting infrastructure.",
     description:
-      "Factories, warehouses, PEB structures, logistics infrastructure, industrial campuses, utility buildings and process-support facilities.",
+      "Railway siding and related infrastructure works supported by civil execution, drainage coordination, access planning and safety-aware site control.",
     overview:
-      "Industrial construction is Dockside's strongest positioning: repeat execution across active facilities, logistics assets and production-support buildings where safety, quality and uptime matter.",
+      "Railway-related construction needs disciplined coordination around levels, access, movement paths and safety controls. Dockside supports railway siding, allied civil works, approach infrastructure, drainage interfaces and supporting facilities required around rail-connected industrial or logistics assets.",
     deliverables: [
-      "Factories, warehouses and utility buildings",
-      "PEB and structural coordination",
-      "RCC structures and industrial utilities",
-      "Logistics and process-support infrastructure",
+      "Railway siding support works",
+      "Approach roads and allied civil infrastructure",
+      "Drainage, culvert and water-flow coordination around rail assets",
+      "Utility, access and safety interfaces for rail-linked facilities",
     ],
     process: [
-      "Engineering review, site constraints and utility mapping",
-      "Method statements, safety controls and procurement planning",
-      "Civil, structural, RCC, utility and MEP interface execution",
-      "QA records, testing support and phased handover",
+      "Review siding scope, drawings, levels, access and site restrictions",
+      "Coordinate civil works with rail-aligned safety and movement requirements",
+      "Execute earthwork, concrete, drainage and supporting infrastructure works",
+      "Complete inspection, documentation and handover for related assets",
+    ],
+    benefits: [
+      "Practical support for rail-connected industrial and logistics projects",
+      "Civil execution aligned with access, drainage and movement needs",
+      "Safety-aware planning for constrained infrastructure environments",
+      "Useful coordination between rail siding and surrounding site works",
+    ],
+    gallery: [
+      servicesReferenceImages.railwayWorks,
+      servicesReferenceImages.railwayBridge,
+      servicesReferenceImages.roadHighways,
+    ],
+    proof:
+      "Suited for clients who need siding support and surrounding infrastructure works planned with the same discipline as industrial civil delivery.",
+    faqs: [
+      {
+        question: "What does Railway Works include?",
+        answer:
+          "It includes railway siding support, allied civil infrastructure, access roads, drainage interfaces, culverts, utilities and other related works around rail-linked sites.",
+      },
+      {
+        question: "Can Dockside coordinate railway-related work with industrial site development?",
+        answer:
+          "Yes. Railway-related infrastructure can be coordinated with industrial yards, logistics movement, site roads, drainage and utility works.",
+      },
+    ],
+  },
+  {
+    title: "Electrical Works",
+    slug: "electrical-works",
+    image: servicesReferenceImages.electricalWorks,
+    shortDescription: "HT/LT electrical installations and utility systems.",
+    description:
+      "HT and LT installations, utility coordination, electrical infrastructure and site power interfaces for industrial and civil projects.",
+    overview:
+      "Electrical works must be planned with safety, access, load requirements and civil interfaces in mind. Dockside supports HT/LT installations, electrical utility coordination, cable routing support, equipment interfaces and related site infrastructure so power systems are integrated with the built asset.",
+    deliverables: [
+      "HT and LT installation support",
+      "Electrical utility infrastructure and civil interfaces",
+      "Cable trench, equipment access and service coordination",
+      "Industrial power support, lighting and facility electrical works",
+    ],
+    process: [
+      "Review electrical scope, load needs, drawings and site access",
+      "Coordinate civil, safety, utility and equipment interface requirements",
+      "Execute installation support, routing, protection and connected civil works",
+      "Assist inspection, testing readiness and handover documentation",
+    ],
+    benefits: [
+      "Electrical works coordinated with civil execution instead of isolated later",
+      "Useful for industrial, commercial and utility-heavy environments",
+      "Improved safety, maintainability and inspection readiness",
+      "Clear interface management between services and structure",
+    ],
+    gallery: [
+      servicesReferenceImages.electricalWorks,
+      servicesReferenceImages.electricalSubstation,
+      servicesReferenceImages.projectEngineers,
+    ],
+    proof:
+      "Aligned with industrial facility works where civil, electrical and utility coordination must happen without disrupting site safety or future operations.",
+    faqs: [
+      {
+        question: "Does Dockside handle HT/LT electrical works?",
+        answer:
+          "Yes. Dockside supports HT/LT installations, electrical utility interfaces and related civil coordination for construction and industrial projects.",
+      },
+      {
+        question: "Can electrical works be integrated with civil construction?",
+        answer:
+          "Yes. Electrical scopes can be coordinated with trenches, foundations, equipment access, road crossings, drainage interfaces and building works.",
+      },
+    ],
+  },
+  {
+    title: "Industrial Projects",
+    slug: "industrial-projects",
+    image: servicesReferenceImages.industrialProjects,
+    shortDescription: "Factories, warehouses and industrial developments.",
+    description:
+      "Warehouses, factories, production-support buildings, renovations and industrial utility interfaces delivered for active and large-format sites.",
+    overview:
+      "Industrial projects are one of Dockside's strongest delivery areas. The company supports warehouses, factories, production-support facilities, renovations, RCC and structural works, utility buildings and site infrastructure with a practical focus on safety, uptime and long-term maintainability.",
+    deliverables: [
+      "Warehouses, factories and production-support buildings",
+      "Industrial renovations and facility improvements",
+      "RCC, structural and utility-linked civil works",
+      "Logistics parks, yards and industrial campus infrastructure",
+    ],
+    process: [
+      "Map operational constraints, site access, utilities and safety needs",
+      "Plan methods, procurement, manpower, permits and reporting rhythm",
+      "Execute civil, structural, renovation and utility-linked site works",
+      "Phase handovers, close snags and provide completion documentation",
     ],
     benefits: [
       "Experience inside active industrial environments",
-      "Strong civil, structural and utility coordination",
-      "Safety-focused execution culture",
-      "Handover discipline for long-term facility reliability",
+      "Strong fit for warehouses, factories and logistics infrastructure",
+      "Practical coordination of civil, electrical, drainage and safety scopes",
+      "Delivery discipline suited to repeat industrial clients",
     ],
-    gallery: [industrialImages.warehouse, industrialImages.steelExecution, industrialImages.logistics],
+    gallery: [
+      servicesReferenceImages.industrialProjects,
+      servicesReferenceImages.industrialWarehouse,
+      servicesReferenceImages.commercialSite,
+    ],
     proof:
-      "Seen across Whirlpool repeat works, Lodha Industrial Park, Adani Logistics and industrial utility scopes that require disciplined field coordination.",
+      "Seen across repeat industrial works for production-support buildings, renovations, fire hydrant interfaces, mezzanine floors and large logistics infrastructure.",
     faqs: [
       {
-        question: "Can Dockside work inside active industrial facilities?",
+        question: "Can Dockside work inside active factories and industrial sites?",
         answer:
-          "Yes. The company has experience with active production-support environments, renovations, utilities and civil-electrical interfaces.",
+          "Yes. Dockside has experience with active production-support environments, phased renovations, utility interfaces and industrial civil works.",
       },
       {
-        question: "Do you handle large-format site development?",
+        question: "What industrial project types are supported?",
         answer:
-          "Yes. Dockside supports land grading, earthwork, site development, drainage, RCC and structural scopes for industrial campuses.",
+          "Dockside supports warehouses, factories, utility buildings, RCC structures, structural works, renovations, logistics infrastructure and industrial campus development.",
       },
     ],
   },
   {
-    title: "Renovation Services",
-    slug: "renovation-services",
-    image: industrialImages.concreteDetail,
+    title: "Project Management",
+    slug: "project-management",
+    image: servicesReferenceImages.projectManagement,
+    shortDescription: "Planning, execution and consultancy services.",
     description:
-      "Building modernization, structural upgrades, industrial renovations, facility improvements and refurbishment projects.",
+      "Planning, execution management and consultancy support that helps owners control scope, schedule, coordination, reporting and handover.",
     overview:
-      "Renovation work demands controlled intervention, practical sequencing and safe execution around existing operations. Dockside upgrades facilities without treating refurbishment as secondary work.",
+      "Project management gives owners a structured path from idea to execution. Dockside supports planning, execution coordination, consultant and vendor alignment, schedule tracking, documentation, quality checkpoints and handover readiness for construction and infrastructure projects.",
     deliverables: [
-      "Building modernization",
-      "Structural upgrades",
-      "Industrial renovations",
-      "Facility improvements and refurbishment",
+      "Project planning, execution strategy and scope coordination",
+      "Consultancy support for BOQ, drawings and constructability review",
+      "Vendor, site team and stakeholder coordination",
+      "Progress reporting, quality checks and handover documentation",
     ],
     process: [
-      "Existing-condition assessment and risk review",
-      "Phased execution plan for active or constrained sites",
-      "Civil, structural, services and finishing upgrades",
-      "Closeout inspection and operational handback",
+      "Define scope, stakeholders, constraints, approvals and execution goals",
+      "Build schedule, procurement plan, reporting rhythm and quality gates",
+      "Coordinate daily site execution, risks, changes and milestone tracking",
+      "Drive closeout, documentation, snag closure and owner handover",
     ],
     benefits: [
-      "Useful for active facilities and production-support spaces",
-      "Practical site controls around ongoing operations",
-      "Improved durability, safety and space performance",
-      "Clear documentation for completed upgrades",
+      "Clearer control over scope, cost, timeline and site decisions",
+      "Better coordination between civil, electrical, drainage and safety teams",
+      "Useful for owners who need execution leadership and consultancy",
+      "Reduces surprises through reporting and structured decision-making",
     ],
-    gallery: [industrialImages.concreteDetail, industrialImages.site, industrialImages.safety],
+    gallery: [
+      servicesReferenceImages.projectManagement,
+      servicesReferenceImages.projectEngineers,
+      servicesReferenceImages.civilConstruction,
+    ],
     proof:
-      "Aligned with repeat industrial works involving reliability labs, packaging labs, fire hydrant interfaces, mezzanine floors and facility improvements.",
+      "Useful when a client needs Dockside's engineering, commercial and site-execution discipline applied not only as a contractor, but as a project delivery partner.",
     faqs: [
       {
-        question: "Can renovations be phased around operations?",
+        question: "What does Project Management cover?",
         answer:
-          "Yes. Dockside can sequence renovation scopes around existing facility constraints, access requirements and safety controls.",
+          "It covers planning, execution coordination, consultancy, schedule monitoring, vendor alignment, documentation, quality checkpoints and handover support.",
       },
       {
-        question: "Do you handle structural upgrade work?",
+        question: "Can Dockside advise before construction starts?",
         answer:
-          "Yes. Structural upgrades, RCC works, civil improvements and utility interfaces can be planned as part of renovation programs.",
+          "Yes. Dockside can support scope review, constructability inputs, BOQ coordination, site planning and execution strategy before work begins.",
       },
     ],
   },
   {
-    title: "Interior Solutions",
-    slug: "interior-solutions",
-    image: industrialImages.interiors,
+    title: "Water Infrastructure & Drainage Works",
+    slug: "water-infrastructure-drainage-works",
+    image: servicesReferenceImages.waterInfrastructure,
+    shortDescription: "Storm water drains, culverts and drainage infrastructure.",
     description:
-      "Commercial interiors, industrial workspace interiors, office fit-outs and functional design implementation.",
+      "Storm water drains, culverts, drainage systems and water management infrastructure delivered with civil execution discipline.",
     overview:
-      "Interior delivery at Dockside is treated as functional infrastructure: planned around workflow, safety, maintainability and long-term usability rather than surface styling alone.",
+      "Water infrastructure and drainage works protect roads, campuses, industrial facilities and public assets from long-term operational risk. Dockside supports storm water drains, culverts, water-flow management, drainage corridors, utility crossings and connected civil works with practical planning, levels coordination and accountable quality checks.",
     deliverables: [
-      "Commercial interiors",
-      "Industrial workspace interiors",
-      "Office fit-outs",
-      "Functional design implementation",
+      "Storm water drains and drainage network construction",
+      "Culverts, cross-drainage works and water-flow interfaces",
+      "Water management infrastructure for roads, campuses and industrial sites",
+      "Earthwork, concrete, protection works and handover documentation",
     ],
     process: [
-      "Space brief, user requirements and layout coordination",
-      "Material, services and execution planning",
-      "Fit-out, finishing and utility interface delivery",
-      "Snag closure, documentation and operational handover",
+      "Review catchment, levels, outfall points, drawings and site constraints",
+      "Plan earthwork, shuttering, concrete, access and water-diversion controls",
+      "Execute drains, culverts, protection works and connected civil interfaces",
+      "Inspect flow paths, close quality records and hand over maintainable assets",
     ],
     benefits: [
-      "Function-first workplace outcomes",
-      "Civil and services coordination under one delivery lens",
-      "Professional fit-out execution for business environments",
-      "Clean closeout for immediate occupation",
+      "Reduces waterlogging, pavement damage and site-operational disruption",
+      "Supports roads, industrial campuses and public infrastructure assets",
+      "Improves long-term maintainability through level-aware execution",
+      "Coordinates drainage with civil, road, railway and utility interfaces",
     ],
-    gallery: [industrialImages.interiors, industrialImages.planning, industrialImages.highRise],
+    gallery: [
+      servicesReferenceImages.waterInfrastructure,
+      servicesReferenceImages.civilStructure,
+      servicesReferenceImages.roadHighways,
+    ],
     proof:
-      "Supports office fit-outs, industrial workspace improvements and functional interiors for clients who need reliable occupancy outcomes.",
+      "Built for owners who need drainage systems and water infrastructure delivered as durable civil assets, not isolated add-ons after road or site work is complete.",
     faqs: [
       {
-        question: "Can Dockside manage office fit-outs?",
+        question: "What does Water Infrastructure & Drainage Works include?",
         answer:
-          "Yes. Dockside supports commercial interiors, office fit-outs and functional workspace implementation.",
+          "It includes storm water drains, culverts, drainage systems, cross-drainage works, water-flow management and related civil infrastructure.",
       },
       {
-        question: "Are interiors coordinated with civil and utility works?",
+        question: "Can drainage works be coordinated with roads and industrial sites?",
         answer:
-          "Yes. Interior scopes can be coordinated with civil, services and facility requirements so the space is ready for use.",
+          "Yes. Dockside coordinates drainage with road levels, site access, industrial utilities, culverts and surrounding civil works so the final system is maintainable.",
+      },
+    ],
+  },
+  {
+    title: "Road Safety & Traffic Management Systems",
+    slug: "road-safety-traffic-management-systems",
+    image: servicesReferenceImages.roadSafetyTraffic,
+    shortDescription: "Road safety equipment, signage, barriers and traffic control solutions.",
+    description:
+      "Road safety equipment, barriers, signage, markings and traffic control solutions for safer movement corridors.",
+    overview:
+      "Road safety and traffic management systems help infrastructure owners convert finished roads and campuses into safer, more legible movement environments. Dockside supports signage, road markings, barriers, traffic control equipment, site circulation planning and safety interfaces connected to roads, industrial campuses and public infrastructure.",
+    deliverables: [
+      "Road safety signage, caution boards and traffic control devices",
+      "Crash barriers, guardrails, delineators and movement protection systems",
+      "Road markings, lane guidance and campus circulation support",
+      "Safety interface coordination for roads, highways and industrial access",
+    ],
+    process: [
+      "Review movement patterns, risk points, drawings and safety requirements",
+      "Plan signage, barriers, markings and traffic-control installation sequence",
+      "Install equipment with access, visibility and durability checks",
+      "Validate site readiness, safety visibility and handover documentation",
+    ],
+    benefits: [
+      "Improves road-user guidance and operating safety",
+      "Supports highways, campus roads, logistics parks and public works",
+      "Reduces ambiguity at junctions, curves, access points and work zones",
+      "Connects traffic safety decisions with road and civil execution",
+    ],
+    gallery: [
+      servicesReferenceImages.roadSafetyTraffic,
+      servicesReferenceImages.roadHighways,
+      servicesReferenceImages.projectEngineers,
+    ],
+    proof:
+      "Suited for owners who need road safety equipment and traffic management systems integrated into infrastructure delivery with practical site controls.",
+    faqs: [
+      {
+        question: "What does Road Safety & Traffic Management Systems include?",
+        answer:
+          "It includes road safety equipment, barriers, signage, markings, traffic control devices, access guidance and safety interfaces for road and campus movement.",
+      },
+      {
+        question: "Can safety systems be delivered with road construction works?",
+        answer:
+          "Yes. Dockside can coordinate signage, markings, barriers and traffic management systems with road construction, campus access and industrial movement requirements.",
       },
     ],
   },
 ] satisfies ServiceCategory[];
 
 export const technicalCapabilities = [
-  "Roads & Highways",
-  "Railway Infrastructure",
-  "Water Infrastructure",
-  "Storm Water Drainage",
-  "Utility Development",
-  "HT/LT Electrical Works",
-  "Fire Hydrant Systems",
-  "Site Development",
-  "Land Grading",
-  "RCC Structures",
-  "Structural Works",
+  "BT and CC Roads",
+  "Railway Siding Infrastructure",
+  "HT/LT Installations",
+  "Industrial Warehouses and Factories",
+  "Project Planning and Consultancy",
+  "RCC and Structural Works",
+  "Site Development and Land Grading",
   "Industrial Utilities",
-  "Traffic Safety Systems",
 ];
 
 export const technicalCapabilityCards = [
   {
-    title: "Roads & Highways",
-    meta: "Infrastructure",
-    text: "Formation, strengthening, renewal, culvert interfaces and site access corridors for public and industrial movement.",
+    title: "BT & CC Road Execution",
+    meta: "Road infrastructure",
+    text: "Formation, strengthening, renewal and concrete pavement works supported by levels, compaction and drainage-aware execution.",
   },
   {
-    title: "Storm Water Drainage",
-    meta: "Civil utilities",
-    text: "Drainage channels, culverts and water-management works that protect long-term asset performance.",
+    title: "Railway Siding Support",
+    meta: "Rail-linked infrastructure",
+    text: "Civil and allied infrastructure support around siding, access, drainage, utility and movement requirements.",
   },
   {
-    title: "HT/LT Electrical Works",
-    meta: "Utility coordination",
-    text: "Electrical utility interfaces coordinated with civil works, safety access and operating requirements.",
+    title: "HT/LT Utility Coordination",
+    meta: "Electrical works",
+    text: "Electrical installations and utility interfaces coordinated with civil works, safety access and operating requirements.",
   },
   {
-    title: "Fire Hydrant Systems",
-    meta: "Safety infrastructure",
-    text: "Pipeline interfaces and industrial safety infrastructure delivered with inspection and testing support.",
-  },
-  {
-    title: "Land Grading & Site Development",
-    meta: "Large-format preparation",
-    text: "Earthwork, grading, survey-led preparation and common area development for logistics and commercial campuses.",
-  },
-  {
-    title: "RCC & Structural Works",
-    meta: "Core construction",
-    text: "RCC, structural coordination and industrial facility works supported by QA checks and handover documentation.",
+    title: "Industrial Facility Works",
+    meta: "Factories and warehouses",
+    text: "Warehouses, factories, production-support spaces, renovations and industrial utility works delivered with site discipline.",
   },
 ];
 
@@ -499,7 +659,7 @@ export const companyMilestones = [
   {
     title: "Large-format infrastructure",
     meta: "Lodha Industrial Park",
-    text: "₹5000+ Lakhs (₹50+ Crores) earthwork, grading, site development and common area development program.",
+    text: "INR 5000+ Lakhs (INR 50+ Crores) earthwork, grading, site development and common area development program.",
   },
   {
     title: "Multi-sector project proof",
@@ -598,6 +758,7 @@ export const seedClients: ClientView[] = [
     id: "client-1",
     name: "Whirlpool of India Ltd",
     slug: "whirlpool-of-india",
+    logoUrl: "/client-logos/whirlpool.svg",
     industry: "Industrial manufacturing",
     testimonial:
       "20+ executed works covering warehouse, packaging lab, reliability lab, fire hydrant pipeline, mezzanine, civil, electrical and interior scopes.",
@@ -607,15 +768,35 @@ export const seedClients: ClientView[] = [
     id: "client-2",
     name: "Public Works Department, Puducherry",
     slug: "pwd-puducherry",
+    logoUrl: "/client-logos/pwd-puducherry.png",
     industry: "Public infrastructure",
     testimonial:
       "15+ works across road strengthening, renewal, BT and CC road formation, drainage and infrastructure works.",
     featured: true,
   },
   {
+    id: "client-tn-drda",
+    name: "Tamil Nadu DRDA",
+    slug: "tamil-nadu-drda",
+    logoUrl: "/client-logos/tnrd.gif",
+    industry: "Public sector infrastructure",
+    featured: true,
+  },
+  {
+    id: "client-tahdco",
+    name: "Tamil Nadu Adi Dravidar Housing & Development Corporation",
+    slug: "tahdco",
+    logoUrl: "/client-logos/tahdco.png",
+    industry: "Public housing & development",
+    testimonial:
+      "10+ works across road formation, concrete pavement and infrastructure development.",
+    featured: true,
+  },
+  {
     id: "client-3",
     name: "Lodha Industrial Park",
     slug: "lodha-industrial-park",
+    logoUrl: "/client-logos/lodha.png",
     industry: "Logistics parks",
     featured: true,
   },
@@ -623,6 +804,7 @@ export const seedClients: ClientView[] = [
     id: "client-4",
     name: "Adani Logistics Limited",
     slug: "adani-logistics-limited",
+    logoUrl: "/client-logos/adani.svg",
     industry: "Logistics",
     featured: true,
   },
@@ -630,6 +812,7 @@ export const seedClients: ClientView[] = [
     id: "client-5",
     name: "Chennai One IT SEZ",
     slug: "chennai-one-it-sez",
+    logoUrl: "/client-logos/chennai-one.jpg",
     industry: "Commercial campus",
     featured: true,
   },
@@ -637,6 +820,7 @@ export const seedClients: ClientView[] = [
     id: "client-6",
     name: "Anabond Limited",
     slug: "anabond-limited",
+    logoUrl: "/client-logos/anabond.svg",
     industry: "Industrial manufacturing",
     featured: true,
   },
@@ -644,6 +828,7 @@ export const seedClients: ClientView[] = [
     id: "client-7",
     name: "Akshaya Patra Foundation",
     slug: "akshaya-patra-foundation",
+    logoUrl: "/client-logos/akshaya-patra.png",
     industry: "Institutional infrastructure",
     featured: true,
   },
@@ -651,6 +836,7 @@ export const seedClients: ClientView[] = [
     id: "client-8",
     name: "Godrej Consumer Products Ltd",
     slug: "godrej-consumer-products",
+    logoUrl: "/client-logos/godrej-consumer-products.jpg",
     industry: "FMCG manufacturing",
     featured: true,
   },
@@ -677,7 +863,7 @@ export const faqs = [
   {
     question: "Which core services are offered?",
     answer:
-      "The core service lines are Residential Construction, Commercial Construction, Industrial Construction, Renovation Services and Interior Solutions.",
+      "The core service lines are Civil Construction, Road & Highways, Railway Works, Electrical Works, Industrial Projects, Project Management, Water Infrastructure & Drainage Works and Road Safety & Traffic Management Systems.",
   },
 ];
 
@@ -687,16 +873,16 @@ export const seedProjects: ProjectView[] = [
     title: "Whirlpool Industrial Works Program",
     slug: "whirlpool-industrial-works-program",
     clientName: "Whirlpool of India Ltd",
-    clientLogo: null,
+    clientLogo: "/client-logos/whirlpool.svg",
     featuredImage: projectReferenceImages.whirlpool,
     gallery: [projectReferenceImages.whirlpool, homeReferenceImages.industries.warehousing, industrialImages.site],
     location: "Puducherry",
     scopeOfWork:
       "Warehouse and packaging lab construction, reliability lab renovation, fire hydrant pipeline work, mezzanine floor construction, civil, electrical and interior works.",
     timeline: "20+ works completed in the last 5 years",
-    projectValue: "₹400+ Lakhs",
+    projectValue: "INR 400+ Lakhs",
     status: "COMPLETED",
-    servicesUsed: ["Industrial Construction", "Renovation Services", "Interior Solutions", "Fire Hydrant Systems"],
+    servicesUsed: ["Industrial Projects", "Civil Construction", "Electrical Works", "Project Management"],
     industry: "Industrial manufacturing",
     summary:
       "A multi-scope industrial execution program covering production support buildings, renovation, utilities and civil-electrical works.",
@@ -719,16 +905,16 @@ export const seedProjects: ProjectView[] = [
     title: "Lodha Industrial Park - Chennai",
     slug: "lodha-industrial-park-chennai",
     clientName: "Lodha Industrial Park",
-    clientLogo: null,
+    clientLogo: "/client-logos/lodha.png",
     featuredImage: projectReferenceImages.lodha,
     gallery: [projectReferenceImages.lodha, homeReferenceImages.industries.industrialParks, industrialImages.foundation],
     location: "Eichoor, Chennai",
     scopeOfWork:
       "Earthwork, land grading, material supply, site development and common area development works.",
     timeline: "Program delivery",
-    projectValue: "₹5000+ Lakhs (₹50+ Crores)",
+    projectValue: "INR 5000+ Lakhs (INR 50+ Crores)",
     status: "COMPLETED",
-    servicesUsed: ["Industrial Construction", "Land Grading", "Site Development", "Utility Development"],
+    servicesUsed: ["Civil Construction", "Road & Highways", "Project Management"],
     industry: "Logistics parks",
     summary:
       "Large-format industrial park development with land grading, site development and common infrastructure scope.",
@@ -751,16 +937,16 @@ export const seedProjects: ProjectView[] = [
     title: "Adani Logistics Civil & Structural Works",
     slug: "adani-logistics-civil-structural-works",
     clientName: "Adani Logistics Limited",
-    clientLogo: null,
+    clientLogo: "/client-logos/adani.svg",
     featuredImage: projectReferenceImages.adani,
     gallery: [projectReferenceImages.adani, homeReferenceImages.industries.logistics, industrialImages.crane],
     location: "Malur, Karnataka",
     scopeOfWork:
       "Miscellaneous civil works, RCC works, drainage and structural works.",
     timeline: "Ongoing",
-    projectValue: "₹10 Crores",
+    projectValue: "INR 10 Crores",
     status: "IN_PROGRESS",
-    servicesUsed: ["Industrial Construction", "RCC Structures", "Storm Water Drainage", "Structural Works"],
+    servicesUsed: ["Industrial Projects", "Civil Construction", "Project Management"],
     industry: "Logistics",
     summary:
       "Ongoing civil, RCC, drainage and structural works for logistics infrastructure in Karnataka.",
@@ -777,16 +963,16 @@ export const seedProjects: ProjectView[] = [
     title: "Chennai One IT SEZ Land Development",
     slug: "chennai-one-it-sez-land-development",
     clientName: "Chennai One IT SEZ",
-    clientLogo: null,
+    clientLogo: "/client-logos/chennai-one.jpg",
     featuredImage: projectReferenceImages.chennaiOne,
     gallery: [projectReferenceImages.chennaiOne, homeReferenceImages.industries.commercial, industrialImages.structure],
     location: "Mandra City Project, Chennai",
     scopeOfWork:
       "Large-scale land development, soil filling, site preparation, DGPS and survey works.",
     timeline: "Ongoing",
-    projectValue: "₹300+ Crores (Overall Project Value)",
+    projectValue: "INR 300+ Crores (Overall Project Value)",
     status: "IN_PROGRESS",
-    servicesUsed: ["Commercial Construction", "Site Development", "Land Grading", "Survey works"],
+    servicesUsed: ["Civil Construction", "Road & Highways", "Project Management"],
     industry: "Commercial campus",
     summary:
       "Large-scale campus land development and site preparation scope for a major Chennai commercial development.",
@@ -797,41 +983,5 @@ export const seedProjects: ProjectView[] = [
       "Land development, soil filling, DGPS and survey works by Dockside Constructions for Chennai One IT SEZ.",
     featured: true,
     testimonial: null,
-  },
-];
-
-export const seedPosts: PostView[] = [
-  {
-    id: "post-1",
-    title: "How Execution Excellence Defines DCPL Projects",
-    slug: "execution-excellence-defines-dcpl-projects",
-    excerpt:
-      "Precision, planning and performance-driven processes are the operating principles behind every Dockside project.",
-    coverImage: industrialImages.crane,
-    category: "Company Values",
-    body:
-      "Execution defines reputation. Dockside Constructions Private Limited combines technical expertise, practical site planning, quality gates and transparent coordination to deliver construction outcomes with reliability and accountability.",
-  },
-  {
-    id: "post-2",
-    title: "What Industrial Owners Should Expect From Civil Works",
-    slug: "industrial-owners-civil-works-expectations",
-    excerpt:
-      "Industrial civil work is not only structure. It includes utilities, drainage, safety, maintenance access and long-term durability.",
-    coverImage: industrialImages.site,
-    category: "Engineering",
-    body:
-      "Industrial facilities require coordinated civil works, electrical interfaces, fire hydrant lines, mezzanine floors, structural works, drainage and handover documentation. DCPL's profile reflects repeat industrial execution across Whirlpool, Anabond, Godrej and logistics-led clients.",
-  },
-  {
-    id: "post-3",
-    title: "Building With Quality, Safety and Sustainability",
-    slug: "quality-safety-sustainability-construction",
-    excerpt:
-      "DCPL's ISO systems align quality management, environmental responsibility and occupational health and safety.",
-    coverImage: industrialImages.safety,
-    category: "Safety",
-    body:
-      "Dockside Constructions operates with ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018 management systems. The company's mission emphasizes uncompromising quality, safety, efficiency, advanced construction practices and responsible infrastructure growth.",
   },
 ];

@@ -17,9 +17,9 @@ type HeroProps = {
 };
 
 const heroMetrics = [
-  { value: "65+", label: "Projects Delivered" },
-  { value: "12+", label: "Years Experience" },
-  { value: "35+", label: "Clients Served" },
+  { value: "65+", label: "Works Delivered" },
+  { value: "8", label: "Core Services" },
+  { value: "3", label: "ISO Certifications" },
 ];
 
 export function Hero({
@@ -29,7 +29,7 @@ export function Hero({
   primaryLabel = "VIEW PROJECTS",
   primaryHref = "/projects",
   secondaryLabel = "GET A QUOTE",
-  secondaryHref = "/get-quote",
+  secondaryHref = "/contact",
 }: HeroProps) {
   const root = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);

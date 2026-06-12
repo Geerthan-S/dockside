@@ -8,7 +8,7 @@ export function CTA({
   title = "READY TO DISCUSS YOUR NEXT PROJECT?",
   description = "Connect with Dockside's engineering and project delivery teams.",
   label = "GET A QUOTE",
-  href = "/get-quote",
+  href = "/contact",
   secondaryLabel = "CONTACT US",
   secondaryHref = "/contact",
   image = industrialImages.crane,

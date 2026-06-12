@@ -1,130 +1,174 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
-  BriefcaseBusiness,
-  Building2,
+  Clock,
   Download,
-  HardHat,
   Instagram,
   Linkedin,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
-  PhoneCall,
 } from "lucide-react";
-import { serviceCategories } from "@/lib/content";
-import { Logo } from "@/components/ui/logo";
+import { DOCKSIDE_LOGO_SRC, Logo } from "@/components/ui/logo";
+
+const companyLinks = [
+  ["About Us", "/about"],
+  ["Projects", "/projects"],
+  ["Careers", "/careers"],
+  ["Clients", "/clients"],
+  ["Contact Us", "/contact"],
+] as const;
+
+const serviceLinks = [
+  ["Services", "/services"],
+] as const;
+
+const resourceLinks = [
+  ["Privacy Policy", "mailto:admin@docksideconstructions.com?subject=Privacy%20Policy"],
+  ["Terms & Conditions", "mailto:admin@docksideconstructions.com?subject=Terms%20%26%20Conditions"],
+  ["Company Profile", "/Dockside%20Business%20Profile.pdf"],
+  ["Downloads", "/Dockside%20Business%20Profile.pdf"],
+] as const;
 
 export function SiteFooter() {
   return (
     <footer className="industrial-footer" id="site-footer">
-      <div className="industrial-footer__grid">
-        <div className="industrial-footer__brand">
-          <Logo className="industrial-wordmark--footer" />
-          <p className="industrial-footer__tagline">
-            Engineering-led construction for industrial, commercial,
-            infrastructure and institutional projects. Built around disciplined
-            planning, controlled execution and reliable handover.
-          </p>
-          <div className="iso-cluster" aria-label="Certification badges">
-            {["9001", "14001", "45001"].map((iso) => (
-              <span key={iso}>ISO<br />{iso}</span>
-            ))}
-          </div>
-        </div>
-        <div>
-          <h3>
-            <span className="footer-heading-icon"><Building2 aria-hidden="true" /></span>
-            QUICK LINKS
-          </h3>
-          <Link href="/about">About</Link>
-          <Link href="/projects">Projects</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/careers">Careers</Link>
-          <Link href="/contact">Contact</Link>
-        </div>
-        <div>
-          <h3>
-            <span className="footer-heading-icon"><HardHat aria-hidden="true" /></span>
-            SERVICES
-          </h3>
-          {serviceCategories.slice(0, 5).map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`}>
-              {service.title}
-            </Link>
-          ))}
-        </div>
-        <div>
-          <h3>
-            <span className="footer-heading-icon"><BriefcaseBusiness aria-hidden="true" /></span>
-            DOWNLOADS
-          </h3>
-          <a href="/downloads/dockside-corporate-profile.pdf" download>
-            Corporate Profile <Download className="size-3.5" aria-hidden="true" />
-          </a>
-          <a href="/downloads/dockside-capability-statement.pdf" download>
-            Capability Statement <Download className="size-3.5" aria-hidden="true" />
-          </a>
-          <Link href="/certifications-safety">ISO Certifications</Link>
-          <Link href="/projects">Project Proof</Link>
-        </div>
-        <div>
-          <h3>
-            <span className="footer-heading-icon"><PhoneCall aria-hidden="true" /></span>
-            CONTACT
-          </h3>
-          <div className="footer-contact-list">
-            <div className="footer-contact-item">
-              <span className="footer-contact-icon"><MapPin aria-hidden="true" /></span>
-              <address>
-                Registered Office<br />
-                No.56, V.G.P. Nagar East<br />
-                Salamedu, Villupuram - 605401
-              </address>
-            </div>
-            <a className="footer-contact-item footer-contact-item--phone" href="tel:+918925922737">
-              <span className="footer-contact-icon"><Phone aria-hidden="true" /></span>
-              <strong>+91 89259 22737</strong>
+      <div className="industrial-footer__main">
+        <Image
+          src={DOCKSIDE_LOGO_SRC}
+          alt=""
+          width={420}
+          height={420}
+          className="industrial-footer__watermark"
+          style={{ width: "auto", height: "auto" }}
+          aria-hidden="true"
+        />
+
+        <div className="industrial-footer__grid">
+          <div className="industrial-footer__brand">
+            <Logo className="industrial-wordmark--footer" />
+            <p className="industrial-footer__tagline">
+              Dockside Constructions is a professionally driven infrastructure
+              and construction company delivering industrial, commercial and
+              public sector projects with engineering excellence and disciplined
+              execution.
+            </p>
+
+            <a href="/Dockside%20Business%20Profile.pdf" download className="industrial-footer__download">
+              <Download aria-hidden="true" />
+              Download Company Profile
             </a>
-            <a className="footer-contact-item" href="mailto:admin@docksideconstructions.com">
-              <span className="footer-contact-icon"><Mail aria-hidden="true" /></span>
+
+            <div className="industrial-footer__socials" aria-label="Social links">
+              <a
+                href="https://www.linkedin.com/search/results/companies/?keywords=Dockside%20Constructions"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Dockside on LinkedIn"
+              >
+                <Linkedin aria-hidden="true" />
+              </a>
+              <a
+                href="https://www.instagram.com/explore/search/keyword/?q=Dockside%20Constructions"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Dockside on Instagram"
+              >
+                <Instagram aria-hidden="true" />
+              </a>
+              <a href="mailto:admin@docksideconstructions.com" aria-label="Email Dockside">
+                <Mail aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <FooterColumn title="COMPANY" links={companyLinks} />
+          <FooterColumn title="SERVICES" links={serviceLinks} />
+          <FooterColumn title="RESOURCES" links={resourceLinks} downloadPdfs />
+
+          <div className="industrial-footer__contact-col">
+            <h3>CONTACT</h3>
+            <address className="industrial-footer__contact-row">
+              <MapPin aria-hidden="true" />
+              <span className="industrial-footer__contact-label">Address</span>
+              <span>No 58, V.G.P Nagar, Salamedu, Villupuram - 605401</span>
+            </address>
+            <a href="tel:+918825922737" className="industrial-footer__contact-row">
+              <Phone aria-hidden="true" />
+              <span className="industrial-footer__contact-label">Phone</span>
+              <span>+91 88259 22737</span>
+            </a>
+            <a href="mailto:admin@docksideconstructions.com" className="industrial-footer__contact-row">
+              <Mail aria-hidden="true" />
+              <span className="industrial-footer__contact-label">Email</span>
               <span>admin@docksideconstructions.com</span>
             </a>
-            <a
-              className="footer-contact-item"
-              href="https://wa.me/918925922737"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="footer-contact-icon"><MessageCircle aria-hidden="true" /></span>
-              <span>WhatsApp</span>
-            </a>
-            <a
-              className="footer-contact-item"
-              href="https://www.linkedin.com/search/results/companies/?keywords=Dockside%20Constructions"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="footer-contact-icon"><Linkedin aria-hidden="true" /></span>
-              <span>LinkedIn</span>
-            </a>
-            <a
-              className="footer-contact-item"
-              href="https://www.instagram.com/explore/search/keyword/?q=Dockside%20Constructions"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span className="footer-contact-icon"><Instagram aria-hidden="true" /></span>
-              <span>Instagram</span>
-            </a>
+            <span className="industrial-footer__contact-row">
+              <Clock aria-hidden="true" />
+              <span className="industrial-footer__contact-label">Working Hours</span>
+              <span>Mon - Sat, 9:00 AM - 6:00 PM</span>
+            </span>
           </div>
         </div>
-      </div>
-      <div className="industrial-footer__bar">
-        <span>&copy; 2026 Dockside Constructions Pvt Ltd</span>
-        <span>Engineering Excellence &bull; Safety First &bull; Reliable Delivery</span>
-        <span>Designed &amp; Developed by Dockside</span>
+
+        <div className="industrial-footer__bar">
+          <span>&copy; 2025 Dockside Constructions Private Limited</span>
+          <span className="industrial-footer__bar-mark" aria-hidden="true">
+            <Image
+              src={DOCKSIDE_LOGO_SRC}
+              alt=""
+              width={26}
+              height={26}
+              style={{ width: "auto", height: "auto" }}
+            />
+          </span>
+          <span>Engineering Excellence &bull; Execution Certainty</span>
+          <span>All Rights Reserved</span>
+        </div>
       </div>
     </footer>
+  );
+}
+
+function FooterColumn({
+  title,
+  links,
+  downloadPdfs = false,
+}: {
+  title: string;
+  links: readonly (readonly [string, string])[];
+  downloadPdfs?: boolean;
+}) {
+  return (
+    <div className="industrial-footer__column">
+      <h3>{title}</h3>
+      <nav aria-label={title}>
+        {links.map(([label, href]) => {
+          const isDownload = downloadPdfs && href.includes(".pdf");
+
+          if (href.startsWith("mailto:")) {
+            return (
+              <a href={href} key={label}>
+                {label}
+              </a>
+            );
+          }
+
+          if (isDownload) {
+            return (
+              <a href={href} download key={label}>
+                {label}
+              </a>
+            );
+          }
+
+          return (
+            <Link href={href} key={label}>
+              {label}
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
   );
 }

@@ -15,7 +15,7 @@ export function ProjectForm({
   project?: ProjectView;
 }) {
   return (
-    <form action={action} className="grid gap-6 rounded-lg border border-white/10 bg-card/50 p-6">
+    <form action={action} className="admin-form-shell grid gap-6">
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Title" name="title" defaultValue={project?.title} minLength={3} required />
         <Field label="SEO slug" name="slug" defaultValue={project?.slug} />

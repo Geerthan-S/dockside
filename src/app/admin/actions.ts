@@ -203,27 +203,6 @@ export async function deleteProject(id: string) {
   revalidatePath("/admin/projects");
 }
 
-export async function createPost(formData: FormData) {
-  const session = await requireAdmin();
-  if (!canUseDatabase()) redirect("/admin/blog?database=missing");
-  const title = String(formData.get("title") ?? "");
-
-  await getPrisma().post.create({
-    data: {
-      title,
-      slug: String(formData.get("slug") || slugify(title)),
-      excerpt: String(formData.get("excerpt") ?? ""),
-      coverImage: String(formData.get("coverImage") ?? ""),
-      category: String(formData.get("category") ?? "Insight"),
-      body: String(formData.get("body") ?? ""),
-      seoTitle: String(formData.get("seoTitle") ?? "") || undefined,
-      seoDescription: String(formData.get("seoDescription") ?? "") || undefined,
-      authorId: session.user.id,
-    },
-  });
-  revalidatePath("/admin/blog");
-}
-
 const clientSchema = z.object({
   name: z.string().trim().min(2, "Enter at least 2 characters"),
   slug: z.string().trim().min(2, "Enter at least 2 characters"),
@@ -346,7 +325,6 @@ export async function syncDefaultSitePages() {
   if (!canUseDatabase()) redirect("/admin/site-content?database=missing");
 
   const db = getPrisma();
-  await db.sitePage.deleteMany({ where: { slug: "insights" } });
   await Promise.all(
     defaultSitePages.map((page) =>
       db.sitePage.upsert({

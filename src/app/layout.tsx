@@ -1,7 +1,7 @@
 import "./globals.css";
 import "./screenshot-home.css";
 import type { Metadata } from "next";
-import { Bebas_Neue, DM_Mono, Sora } from "next/font/google";
+import { Bebas_Neue, DM_Mono, Inter } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LuxuryScroll } from "@/components/motion/LuxuryScroll";
 
@@ -17,9 +17,9 @@ const dmMono = DM_Mono({
   subsets: ["latin"],
 });
 
-const sora = Sora({
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-sora",
+const inter = Inter({
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -80,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bebasNeue.variable} ${dmMono.variable} ${sora.variable} dark h-full antialiased`}
+      className={`${bebasNeue.variable} ${dmMono.variable} ${inter.variable} dark h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <LuxuryScroll />

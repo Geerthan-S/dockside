@@ -3,34 +3,39 @@ import {
   ArrowRight,
   Award,
   Building2,
+  CheckCircle2,
   Clock3,
+  Download,
   DraftingCompass,
   HardHat,
   ShieldCheck,
 } from "lucide-react";
 
-const stats = [
-  { value: "65+", label: "Projects Delivered" },
-  { value: "12+", label: "Years Experience" },
-  { value: "35+", label: "Clients Served" },
-  { value: "ISO", label: "Certified Systems" },
-];
+const trustPills = [
+  "ISO Certified",
+  "65+ Works Delivered",
+  "8 Core Services",
+  "Safety First",
+] as const;
 
 const features = [
   {
     icon: DraftingCompass,
     title: "Engineering Excellence",
     text: "Technical planning, design coordination and execution controls that keep project decisions grounded in engineering.",
+    proof: "65+ works executed",
   },
   {
     icon: ShieldCheck,
     title: "Safety & Compliance",
     text: "ISO-aligned site practices, documentation discipline and safety-first supervision across active work fronts.",
+    proof: "ISO certified systems",
   },
   {
     icon: Clock3,
     title: "Reliable Delivery",
     text: "Milestone-led planning, transparent reporting and accountable teams focused on dependable project handover.",
+    proof: "Milestone-led handover",
   },
 ];
 
@@ -45,15 +50,24 @@ export function WhyDockside() {
           disciplined safety standards, controlled execution and reliable delivery
           from planning through handover.
         </p>
-        <Link href="/get-quote" className="studio-button studio-button--fill home-why__cta">
-          Get A Quote <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
-        <div className="home-why__stats" aria-label="Dockside performance statistics">
-          {stats.map((stat) => (
-            <article key={stat.label}>
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
-            </article>
+        <div className="home-why__actions" aria-label="Dockside enquiry actions">
+          <Link href="/contact" className="studio-button studio-button--fill home-why__cta">
+            Get A Quote <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <a
+            href="/Dockside%20Business%20Profile.pdf"
+            download
+            className="studio-button studio-button--outline home-why__profile"
+          >
+            Company Profile <Download className="size-4" aria-hidden="true" />
+          </a>
+        </div>
+        <div className="home-why__trust" aria-label="Dockside trust indicators">
+          {trustPills.map((pill) => (
+            <span key={pill}>
+              <CheckCircle2 aria-hidden="true" />
+              {pill}
+            </span>
           ))}
         </div>
       </div>
@@ -70,6 +84,7 @@ export function WhyDockside() {
               </div>
               <h3>{feature.title}</h3>
               <p>{feature.text}</p>
+              <strong className="home-why-card__proof">{feature.proof}</strong>
             </article>
           );
         })}

@@ -24,8 +24,10 @@ export default async function EditClientPage({
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold">Edit Client</h1>
-      <p className="mt-2 text-muted-foreground">Update client details used across the public site.</p>
+      <div className="admin-page-title">
+        <h1>Edit Client</h1>
+        <p className="mt-2 text-muted-foreground">Update client details used across the public site.</p>
+      </div>
       {flags?.error ? (
         <p className="mt-5 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
           {flags.error}

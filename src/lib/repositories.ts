@@ -4,10 +4,9 @@ import { canUseDatabase, getPrisma } from "@/lib/prisma";
 import {
   industrialImages,
   seedClients,
-  seedPosts,
   seedProjects,
+  serviceCategories,
   type ClientView,
-  type PostView,
   type ProjectView,
 } from "@/lib/content";
 import {
@@ -19,6 +18,10 @@ import {
 
 const PUBLIC_DATABASE_READ_TIMEOUT_MS = 6000;
 const PUBLIC_DATABASE_RETRY_COOLDOWN_MS = 60_000;
+const retiredSitePageSlugs = [
+  "get-quote",
+  ...serviceCategories.map((service) => `service-${service.slug}`),
+];
 let publicDatabaseUnavailableUntil = 0;
 
 function markPublicDatabaseUnavailable() {
@@ -101,6 +104,24 @@ function normalizeHeroImage(slug: string, heroImage: string, fallback?: Editable
   return heroImage || fallback?.heroImage || "";
 }
 
+function hasCurrentServiceCatalog(sections: SitePageSection[], fallback: EditableSitePage) {
+  const expectedHrefs =
+    fallback.sections
+      .find((section) => section.id === "service-selection")
+      ?.items?.map((item) => item.href)
+      .filter(Boolean) ?? [];
+  const actualHrefs = sections
+    .flatMap((section) => section.items ?? [])
+    .map((item) => item.href)
+    .filter(Boolean);
+
+  return expectedHrefs.length > 0 && expectedHrefs.every((href) => actualHrefs.includes(href));
+}
+
+function removeRetiredProjectSections(sections: SitePageSection[]) {
+  return sections.filter((section) => section.id !== "project-categories");
+}
+
 function normalizeSitePage(
   page: {
     slug: string;
@@ -129,6 +150,17 @@ function normalizeSitePage(
     }
   }
 
+  if (fallback && page.slug === "services" && Array.isArray(page.sections)) {
+    if (!hasCurrentServiceCatalog(page.sections as SitePageSection[], fallback)) {
+      return { ...fallback, published: page.published };
+    }
+  }
+
+  const sections =
+    page.slug === "projects"
+      ? removeRetiredProjectSections(normalizeSections(page.slug, page.sections, fallback?.sections ?? []))
+      : normalizeSections(page.slug, page.sections, fallback?.sections ?? []);
+
   return {
     slug: page.slug,
     title: page.title || fallback?.title || page.slug,
@@ -136,7 +168,7 @@ function normalizeSitePage(
     heroTitle: page.heroTitle || fallback?.heroTitle || page.title,
     heroDescription: page.heroDescription || fallback?.heroDescription || page.description,
     heroImage: normalizeHeroImage(page.slug, page.heroImage, fallback),
-    sections: normalizeSections(page.slug, page.sections, fallback?.sections ?? []),
+    sections,
     published: page.published,
   };
 }
@@ -164,19 +196,6 @@ export const getProjectBySlug = cache(async (slug: string) => {
   return projects.find((project) => project.slug === slug) ?? null;
 });
 
-export const getPosts = cache(async (): Promise<PostView[]> => {
-  if (!canUseDatabase()) return seedPosts;
-
-  return withDatabaseFallback(
-    () =>
-      getPrisma().post.findMany({
-        where: { published: true },
-        orderBy: { updatedAt: "desc" },
-      }),
-    seedPosts,
-  );
-});
-
 export const getClients = cache(async (): Promise<ClientView[]> => {
   if (!canUseDatabase()) return seedClients;
 
@@ -190,17 +209,12 @@ export const getClients = cache(async (): Promise<ClientView[]> => {
   );
 });
 
-export const getPostBySlug = cache(async (slug: string) => {
-  const posts = await getPosts();
-  return posts.find((post) => post.slug === slug) ?? null;
-});
-
 export const getSitePages = cache(async (): Promise<EditableSitePage[]> => {
   if (!canUseDatabase()) return defaultSitePages;
 
   return withDatabaseFallback(async () => {
     const rows = await getPrisma().sitePage.findMany({
-      where: { slug: { not: "insights" } },
+      where: { slug: { notIn: retiredSitePageSlugs } },
       orderBy: [{ slug: "asc" }],
     });
     const rowBySlug = new Map(rows.map((row) => [row.slug, row]));
@@ -215,6 +229,8 @@ export const getSitePages = cache(async (): Promise<EditableSitePage[]> => {
 });
 
 export const getSitePage = cache(async (slug: string): Promise<EditableSitePage | null> => {
+  if (retiredSitePageSlugs.includes(slug)) return null;
+
   const fallback = getDefaultSitePage(slug);
   if (!canUseDatabase()) return fallback;
 
@@ -228,30 +244,24 @@ export async function getAdminMetrics() {
   if (!canUseDatabase()) {
     return {
       projects: seedProjects.length,
-      posts: seedPosts.length,
       testimonials: seedProjects.filter((project) => project.testimonial).length,
       clients: seedClients.length,
       sitePages: defaultSitePages.length,
-      quoteRequests: 0,
     };
   }
 
   const db = getPrisma();
-  const [projects, posts, testimonials, clients, sitePages, quoteRequests] = await Promise.all([
+  const [projects, testimonials, clients, sitePages] = await Promise.all([
     db.project.count(),
-    db.post.count(),
     db.testimonial.count(),
     db.client.count(),
-    db.sitePage.count({ where: { slug: { not: "insights" } } }),
-    db.quoteRequest.count(),
+    db.sitePage.count({ where: { slug: { notIn: retiredSitePageSlugs } } }),
   ]);
 
   return {
     projects,
-    posts,
     testimonials,
     clients,
     sitePages: Math.max(sitePages, defaultSitePages.length),
-    quoteRequests,
   };
 }

@@ -14,8 +14,10 @@ export default async function NewClientPage({
 
   return (
     <div>
-      <h1 className="text-3xl font-semibold">Add Client</h1>
-      <p className="mt-2 text-muted-foreground">Create a client profile for logos, industries and homepage trust signals.</p>
+      <div className="admin-page-title">
+        <h1>Add Client</h1>
+        <p className="mt-2 text-muted-foreground">Create a client profile for logos, industries and homepage trust signals.</p>
+      </div>
       {params?.error ? (
         <p className="mt-5 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
           {params.error}

@@ -33,20 +33,22 @@ export default async function SeoPage() {
   const entries = canUseDatabase() ? await getPrisma().seoEntry.findMany({ orderBy: { path: "asc" } }) : [];
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
+    <div className="admin-split-page grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <h1 className="text-3xl font-semibold">SEO Metadata Editor</h1>
-        <p className="mt-2 text-muted-foreground">Maintain route-level titles, descriptions and social images.</p>
-        <div className="mt-8 grid gap-3">
+        <div className="admin-page-title">
+          <h1>SEO Metadata Editor</h1>
+          <p className="mt-2 text-muted-foreground">Maintain route-level titles, descriptions and social images.</p>
+        </div>
+        <div className="admin-list-panel mt-8 grid gap-3">
           {entries.map((entry) => (
-            <div key={entry.id} className="rounded-md border border-white/10 bg-card/45 p-4">
+            <div key={entry.id} className="admin-list-card rounded-md border border-white/10 bg-card/45 p-4">
               <p className="font-mono text-sm text-primary">{entry.path}</p>
               <p className="mt-1 font-medium">{entry.title}</p>
             </div>
           ))}
         </div>
       </div>
-      <form action={saveSeo} className="grid gap-4 rounded-lg border border-white/10 bg-card/45 p-6">
+      <form action={saveSeo} className="admin-form-shell grid gap-4">
         <div className="grid gap-2"><Label>Path</Label><Input name="path" placeholder="/services" required /></div>
         <div className="grid gap-2"><Label>Title</Label><Input name="title" required /></div>
         <div className="grid gap-2"><Label>Description</Label><Textarea name="description" required /></div>
@@ -56,4 +58,3 @@ export default async function SeoPage() {
     </div>
   );
 }
-
